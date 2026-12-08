@@ -45,3 +45,6 @@ api/simulate-payment.js
 
 # Notes and temporary files
 notes.md
+
+# Supabase -> Turso migration dump (contains customer data)
+.migration/

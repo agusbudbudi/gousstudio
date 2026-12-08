@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { supabase } from "../../utils/supabase";
+import { fetchCmsContent, cmsContentSaveUrl } from "../../utils/cmsContent";
 import { Plus, Save } from "lucide-react";
 import { useToast } from "../../hooks/useToast";
 import CMSTableSkeleton from "./Common/CMSTableSkeleton";
@@ -55,13 +55,9 @@ const FastworkCMS: React.FC = () => {
     try {
       if (!silent) setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from("fastwork_items")
-        .select("*")
-        .order("order_index", { ascending: true });
-      if (fetchError) throw fetchError;
-      setItems((data as FastworkItem[]) || []);
-      setPristineItems((data as FastworkItem[]) || []);
+      const data = await fetchCmsContent<FastworkItem>("fastwork");
+      setItems(data);
+      setPristineItems(data);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -121,7 +117,7 @@ const FastworkCMS: React.FC = () => {
     );
   };
 
-  const persistToSupabase = async () => {
+  const persistData = async () => {
     setSaving(true);
     try {
       const flatData = items.map((item, index) => ({
@@ -136,39 +132,14 @@ const FastworkCMS: React.FC = () => {
         order_index: index,
       }));
 
-      const currentIds = items.filter((item) => item.id).map((item) => item.id);
-      const deletedIds = pristineItems
-        .filter((item) => item.id && !currentIds.includes(item.id))
-        .map((item) => item.id);
-
-      const itemsToUpdate = flatData.filter((item) => item.id);
-      const itemsToInsert = flatData.filter((item) => !item.id);
-
-      if (deletedIds.length > 0) {
-        const { error: delError } = await supabase
-          .from("fastwork_items")
-          .delete()
-          .in("id", deletedIds);
-        if (delError) throw delError;
-      }
-
-      if (itemsToUpdate.length > 0) {
-        const updatePromises = itemsToUpdate.map(async (item) => {
-          const { id, ...updateData } = item;
-          const { error } = await supabase
-            .from("fastwork_items")
-            .update(updateData)
-            .eq("id", id);
-          if (error) throw error;
-        });
-        await Promise.all(updatePromises);
-      }
-
-      if (itemsToInsert.length > 0) {
-        const { error: insError } = await supabase
-          .from("fastwork_items")
-          .insert(itemsToInsert);
-        if (insError) throw insError;
+      const response = await fetch(cmsContentSaveUrl("fastwork"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: flatData }),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || "Gagal menyimpan");
       }
 
       addToast("Data Fastwork berhasil disimpan!", "success");
@@ -201,7 +172,7 @@ const FastworkCMS: React.FC = () => {
         </CMSButton>
         <CMSButton
           variant="primary"
-          onClick={persistToSupabase}
+          onClick={persistData}
           loading={saving}
           icon={Save}
           className="shrink-0"
@@ -215,7 +186,7 @@ const FastworkCMS: React.FC = () => {
         <CMSAlertBanner
           isVisible={isDirty}
           isSaving={saving}
-          onSave={persistToSupabase}
+          onSave={persistData}
         />
       </div>
 

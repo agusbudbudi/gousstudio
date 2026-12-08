@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { supabase } from "../../utils/supabase";
+import { upload } from "@vercel/blob/client";
 import {
   X,
   Save,
@@ -121,17 +121,12 @@ const ClientModal: React.FC<ClientModalProps> = ({
         0.92,
         outputFormat,
       );
-      const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
-      const filePath = `clients/${fileName}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("avatars")
-        .upload(filePath, compressedBlob, { contentType: outputFormat });
-
-      if (uploadError) throw uploadError;
-
-      const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-      return data.publicUrl;
+      const result = await upload(`avatars/clients/logo.${fileExt}`, compressedBlob, {
+        access: "public",
+        handleUploadUrl: "/api/cms/upload",
+        contentType: outputFormat,
+      });
+      return result.url;
     } catch (err: any) {
       addToast(`Gagal mengupload foto: ${err.message}`, "error");
       return null;

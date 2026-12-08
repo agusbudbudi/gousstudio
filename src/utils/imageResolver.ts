@@ -17,7 +17,7 @@ function isBlockedEmbed(url: string): boolean {
 }
 
 export const resolveImageUrl = (item: PortfolioItem, size = "w800"): string | null => {
-  // 1. Supabase storage / already-resolved image path
+  // 1. Uploaded image (Vercel Blob) / already-resolved image path
   if (item.image) return item.image;
 
   const linkUrl = item.linkUrl || item.linkurl;

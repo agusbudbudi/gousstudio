@@ -2,7 +2,7 @@ import React, { useState, useEffect, ChangeEvent } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { supabase } from "../utils/supabase";
+import { upload } from "@vercel/blob/client";
 import { CONFIG } from "../config/constants";
 import { OrderItem, PricelistItem } from "../types";
 import {
@@ -142,7 +142,6 @@ const OrderDetail = () => {
       return;
     }
 
-    let uploadedPath: string | null = null;
     try {
       setUploading(true);
 
@@ -154,20 +153,13 @@ const OrderDetail = () => {
         throw new Error("Bukti bayar hanya bisa diupload saat order menunggu pembayaran. Muat ulang halaman.");
       }
 
-      const fileExt = file.name.split(".").pop();
-      const fileName = `${orderNumber}-${Math.random().toString(36).substring(2)}.${fileExt}`;
-      const filePath = `${orderNumber}/${fileName}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("payment-proofs")
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-      uploadedPath = filePath;
-
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from("payment-proofs").getPublicUrl(filePath);
+      const fileExt = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+      // The server only issues an upload token while this order is waiting for payment
+      const { url: publicUrl } = await upload(
+        `payment-proofs/${order.order_number}/proof.${fileExt}`,
+        file,
+        { access: "public", handleUploadUrl: "/api/orders?action=upload-proof", contentType: file.type },
+      );
 
       // Update order in database via API to bypass RLS
       const updateRes = await fetch("/api/orders?action=update-proof", {
@@ -186,16 +178,11 @@ const OrderDetail = () => {
         throw new Error(result.message || "Gagal memperbarui data order di database");
       }
 
-      uploadedPath = null;
       setOrder((prev: any) => ({ ...prev, payment_proof_url: publicUrl }));
       setUploadSuccess(true);
       setTimeout(() => setUploadSuccess(false), 5000);
     } catch (err: any) {
       console.error("Upload error:", err);
-      // Best effort: drop the file the order never got to reference
-      if (uploadedPath) {
-        await supabase.storage.from("payment-proofs").remove([uploadedPath]).catch(() => {});
-      }
       addToast(`Gagal upload bukti bayar: ${err.message}`, "error");
     } finally {
       setUploading(false);

@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { TestimonialItem } from "../types";
 import { useToast } from "./useToast";
-import { supabase } from "../utils/supabase";
+import { upload } from "@vercel/blob/client";
 import { compressAndCropImage } from "../utils/imageUtils";
 
 export function useTestimonials() {
@@ -124,20 +124,13 @@ export function useTestimonials() {
       // Compress and crop to 400x400 square (JPG 80% quality)
       const compressedBlob = await compressAndCropImage(file, 400, 0.8);
 
-      const fileExt = "jpg"; // We always output JPG in utility
-      const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
-      const filePath = `testimonials/${fileName}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("avatars")
-        .upload(filePath, compressedBlob, {
-          contentType: "image/jpeg",
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-      return data.publicUrl;
+      // We always output JPG in utility
+      const result = await upload("avatars/testimonials/avatar.jpg", compressedBlob, {
+        access: "public",
+        handleUploadUrl: "/api/cms/upload",
+        contentType: "image/jpeg",
+      });
+      return result.url;
     } catch (err: any) {
       addToast(`Gagal mengupload avatar: ${err.message}`, "error");
       return null;

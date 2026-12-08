@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { supabase } from "../../utils/supabase";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   Loader2,

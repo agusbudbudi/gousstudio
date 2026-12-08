@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { EASE } from "../landing/primitives";
 import { Plus, Save, Shuffle, FileSpreadsheet } from "lucide-react";
-import { supabase } from "../../utils/supabase";
+import { fetchCmsContent, cmsContentSaveUrl } from "../../utils/cmsContent";
 import PortfolioList, { PortfolioListEntry, PortfolioListSkeleton } from "./PortfolioList";
 import PortfolioModal from "./PortfolioModal";
 import PortfolioImportModal from "./PortfolioImportModal";
@@ -71,12 +71,7 @@ const PortfolioCMS: React.FC = () => {
     try {
       if (!silent) setLoading(true);
       setError(null);
-      const { data: portfolioItems, error: fetchError } = await supabase
-        .from("portfolios")
-        .select("*")
-        .order("order_index", { ascending: true });
-
-      if (fetchError) throw fetchError;
+      const portfolioItems = await fetchCmsContent<PortfolioItem>("portfolio");
 
       // Group by service
       const grouped = (portfolioItems as PortfolioItem[]).reduce(
@@ -100,26 +95,18 @@ const PortfolioCMS: React.FC = () => {
   // Services = the groups/tabs (CMS service order)
   const [services, setServices] = useState<{ id: number; slug: string; title: string }[]>([]);
   const fetchServices = async () => {
-    const { data, error: servicesError } = await supabase
-      .from("services")
-      .select("id, slug, title")
-      .order("order_index", { ascending: true });
-    if (servicesError) {
+    try {
+      setServices(await fetchCmsContent("services"));
+    } catch (servicesError) {
       console.error("Error fetching services:", servicesError);
       addToast("Gagal memuat daftar layanan", "error");
+      setServices([]);
     }
-    setServices(data || []);
   };
 
   const fetchPricelists = async () => {
     try {
-      const { data: pricelistItems, error: fetchError } = await supabase
-        .from("pricelists")
-        .select("*, service:services(id, slug, title)")
-        .order("servicename", { ascending: true });
-
-      if (fetchError) throw fetchError;
-      setPricelists(pricelistItems || []);
+      setPricelists(await fetchCmsContent("pricelists", { orderBy: "servicename" }));
     } catch (err: any) {
       console.error("Error fetching pricelists:", err);
     }
@@ -251,11 +238,11 @@ const PortfolioCMS: React.FC = () => {
 
   const persistData = async (
     payload: Record<string, PortfolioItem[]> = data,
-    successMessage = "Data berhasil disimpan ke Supabase!",
+    successMessage = "Data berhasil disimpan!",
   ): Promise<boolean> => {
     setSaving(true);
     try {
-      const endpoint = "/api/cms/portfolio";
+      const endpoint = cmsContentSaveUrl("portfolio");
 
       const response = await fetch(endpoint, {
         method: "POST",

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { EASE } from "../landing/primitives";
 import React, { useState, useEffect } from "react";
-import { supabase } from "../../utils/supabase";
+import { fetchCmsContent, cmsContentSaveUrl } from "../../utils/cmsContent";
 import {
   Plus,
   Search,
@@ -63,11 +63,7 @@ const PricelistCMS: React.FC = () => {
   // Parent services for the "Layanan" field (services-as-parent model)
   const [services, setServices] = useState<{ id: number; title: string }[]>([]);
   const fetchServices = async () => {
-    const { data } = await supabase
-      .from("services")
-      .select("id, title")
-      .order("order_index", { ascending: true });
-    setServices(data || []);
+    setServices(await fetchCmsContent("services").catch(() => []));
   };
   const serviceTitles = React.useMemo(
     () => Object.fromEntries(services.map((s) => [s.id, s.title])) as Record<number, string>,
@@ -110,12 +106,9 @@ const PricelistCMS: React.FC = () => {
     try {
       if (!silent) setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from("pricelists")
-        .select("*")
-        .order("order_index", { ascending: true });
-      if (fetchError) throw fetchError;
-      const itemsWithMapping = (data || []).map((row: any) => ({
+      const data = await fetchCmsContent("pricelists");
+      // The embedded parent service is display-only; it must not go back in the save payload
+      const itemsWithMapping = data.map(({ service: _service, ...row }: any) => ({
         ...row,
         isShowToCustomer: Boolean(row.is_show_to_customer),
       }));
@@ -194,17 +187,17 @@ const PricelistCMS: React.FC = () => {
     );
   };
 
-  const persistToSupabase = async () => {
+  const persistData = async () => {
     setSaving(true);
     try {
-      const response = await fetch("/api/cms/pricelists", {
+      const response = await fetch(cmsContentSaveUrl("pricelists"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: items }),
       });
 
       if (response.ok) {
-        addToast("Pricelist berhasil disimpan ke Supabase!", "success");
+        addToast("Pricelist berhasil disimpan!", "success");
         await fetchPricelist({ silent: true }); // Await the refresh
       } else {
         const err = await response.json();
@@ -240,7 +233,7 @@ const PricelistCMS: React.FC = () => {
         </CMSButton>
         <CMSButton
           variant="primary"
-          onClick={persistToSupabase}
+          onClick={persistData}
           loading={saving}
           icon={Save}
           className="shrink-0 !font-bold"
@@ -254,7 +247,7 @@ const PricelistCMS: React.FC = () => {
         <CMSAlertBanner
           isVisible={isDirty}
           isSaving={saving}
-          onSave={persistToSupabase}
+          onSave={persistData}
         />
       </div>
 

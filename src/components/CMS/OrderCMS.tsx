@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { supabase } from "../../utils/supabase";
+import { fetchCmsContent } from "../../utils/cmsContent";
 import { useParams, useNavigate } from "react-router-dom";
 import { AlertTriangle, ExternalLink, RotateCw } from "lucide-react";
 import CMSTableSkeleton from "./Common/CMSTableSkeleton";
@@ -62,11 +62,7 @@ const OrderCMS: React.FC = () => {
     queryKey: ["pricelists"],
     queryFn: async () => {
       // Embed the parent service: an order's design_category is the package's service
-      const { data } = await supabase
-        .from("pricelists")
-        .select("*, service:services(id, slug, title)")
-        .order("order_index");
-      return (data as PricelistItem[]) || [];
+      return fetchCmsContent<PricelistItem>("pricelists");
     }
   });
 

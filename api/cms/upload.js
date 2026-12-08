@@ -1,6 +1,7 @@
 import { handleUpload } from "@vercel/blob/client";
 
-const ALLOWED_FOLDER = "portfolio/";
+// portfolio/ = portfolio images, avatars/ = client logos & testimonial photos
+const ALLOWED_FOLDERS = ["portfolio/", "avatars/"];
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
       body,
       request: req,
       onBeforeGenerateToken: async (pathname) => {
-        if (!pathname.startsWith(ALLOWED_FOLDER) || pathname.includes('..')) {
+        if (!ALLOWED_FOLDERS.some((f) => pathname.startsWith(f)) || pathname.includes('..')) {
           throw new Error('Invalid upload path');
         }
         return {
@@ -47,7 +48,7 @@ export default async function handler(req, res) {
           addRandomSuffix: true,
         };
       },
-      // DB is updated through the regular portfolio save flow.
+      // DB is updated through the regular CMS save flows.
       onUploadCompleted: async () => {},
     });
 

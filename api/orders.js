@@ -1,5 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
+import { handleUpload } from "@vercel/blob/client";
+import { one, insert, update } from "./_lib/db.js";
 import { buildRevisionEntry } from "./_lib/orders.js";
 
 // Rate limiter
@@ -25,38 +26,37 @@ function toPublicOrder(order) {
   return rest;
 }
 
+const PROOF_PREFIX = 'payment-proofs/';
+
 export default async function handler(req, res) {
   const { action } = req.query;
-  const { SUPABASE_URL, VITE_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VITE_SUPABASE_ANON_KEY } = process.env;
-  const effectiveUrl = SUPABASE_URL || VITE_SUPABASE_URL;
-
-  if (!effectiveUrl || !SUPABASE_SERVICE_ROLE_KEY) {
-    return res.status(500).json({ message: 'Server configuration missing' });
-  }
-
-  const supabase = createClient(effectiveUrl, SUPABASE_SERVICE_ROLE_KEY);
 
   switch (action) {
     case 'create': // was save-order.js
       if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
       const ip = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
       if (isRateLimited(ip)) return res.status(429).json({ message: 'Too many requests' });
-      
+
       try {
         const { orderData } = req.body;
         const now = new Date();
         const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '');
         const orderNumber = `GS-${dateStr}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-        
-        // Parent service embedded: an order's design_category is the package's service title
-        const { data: priceRow } = await supabase.from('pricelists').select('*, service:services(title)').eq('servicename', orderData.selected_package).single();
+
+        // An order's design_category is the package's service title
+        const priceRow = await one(
+          'pricelists',
+          `SELECT p.finalprice, s.title AS service_title FROM pricelists p
+           LEFT JOIN services s ON s.id = p.service_id WHERE p.servicename = ?`,
+          [orderData.selected_package],
+        );
         if (!priceRow) return res.status(400).json({ message: 'Package not found' });
 
         const payload = {
           order_number: orderNumber,
           full_name: orderData.name,
           phone_number: orderData.whatsapp,
-          design_category: orderData.design_category || priceRow.service?.title || 'Lainnya',
+          design_category: orderData.design_category || priceRow.service_title || 'Lainnya',
           selected_package: orderData.selected_package,
           brief_detail: orderData.brief,
           deadline: orderData.deadline,
@@ -67,8 +67,7 @@ export default async function handler(req, res) {
           voucher_code: orderData.voucher_code || null
         };
 
-        const { data, error } = await supabase.from('orders').insert(payload).select().single();
-        if (error) throw error;
+        const data = await insert('orders', payload);
         return res.status(200).json({ message: 'Success', order: data });
       } catch (e) { return res.status(500).json({ message: e.message }); }
 
@@ -76,28 +75,23 @@ export default async function handler(req, res) {
       if (req.method !== 'GET') return res.status(405).json({ message: 'Method not allowed' });
       try {
         const { orderNumber } = req.query;
-        const { data: row, error } = await supabase.from('orders').select('*').eq('order_number', orderNumber).single();
-        if (error || !row) return res.status(404).json({ message: 'Not found' });
+        const row = await one('orders', 'SELECT * FROM orders WHERE order_number = ?', [orderNumber]);
+        if (!row) return res.status(404).json({ message: 'Not found' });
         const order = toPublicOrder(row);
 
         let priceData = order.package_details || null;
         if (!priceData && order.selected_package) {
-          const { data } = await supabase.from('pricelists').select('*').eq('servicename', order.selected_package).single();
-          priceData = data;
+          priceData = await one('pricelists', 'SELECT * FROM pricelists WHERE servicename = ?', [order.selected_package]);
         }
 
         // Check for existing referral code
-        const { data: referral } = await supabase
-          .from('referral_codes')
-          .select('code')
-          .eq('order_id', order.id)
-          .maybeSingle();
+        const referral = await one('referral_codes', 'SELECT code FROM referral_codes WHERE order_id = ?', [order.id]);
 
-        return res.status(200).json({ 
-          success: true, 
-          order, 
+        return res.status(200).json({
+          success: true,
+          order,
           priceData,
-          referralCode: referral?.code || null 
+          referralCode: referral?.code || null
         });
       } catch (e) { return res.status(500).json({ message: e.message }); }
 
@@ -105,11 +99,41 @@ export default async function handler(req, res) {
       if (req.method !== 'GET') return res.status(405).json({ message: 'Method not allowed' });
       try {
         const { order_id } = req.query;
-        const { data: order, error } = await supabase.from('orders').select('status, paid_at').eq('order_number', order_id).single();
-        if (error || !order) return res.status(404).json({ message: 'Not found' });
+        const order = await one('orders', 'SELECT status, paid_at FROM orders WHERE order_number = ?', [order_id]);
+        if (!order) return res.status(404).json({ message: 'Not found' });
         const isPaid = order.status === "IN PROGRESS" || order.status === "SUCCESS" || !!order.paid_at;
         return res.status(200).json({ status: isPaid ? "completed" : "pending", orderStatus: order.status });
       } catch (e) { return res.status(500).json({ message: e.message }); }
+
+    case 'upload-proof':
+      // Vercel Blob client-upload handshake for a payment proof (browser uploads straight to Blob).
+      // Only issues a token for an order that is still waiting for payment.
+      if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
+      try {
+        const jsonResponse = await handleUpload({
+          body: req.body,
+          request: req,
+          onBeforeGenerateToken: async (pathname) => {
+            const orderNumber = pathname.slice(PROOF_PREFIX.length).split('/')[0];
+            if (!pathname.startsWith(PROOF_PREFIX) || pathname.includes('..') || !orderNumber) {
+              throw new Error('Invalid upload path');
+            }
+            const order = await one('orders', 'SELECT status FROM orders WHERE order_number = ?', [orderNumber]);
+            if (!order) throw new Error('Order not found');
+            if (order.status !== 'WAITING FOR PAYMENT') {
+              throw new Error('Bukti bayar hanya bisa diupload saat order menunggu pembayaran.');
+            }
+            return {
+              allowedContentTypes: ['image/jpeg', 'image/png', 'application/pdf'],
+              maximumSizeInBytes: 5 * 1024 * 1024,
+              addRandomSuffix: true,
+            };
+          },
+          // The order is updated by the update-proof action once the upload finishes
+          onUploadCompleted: async () => {},
+        });
+        return res.status(200).json(jsonResponse);
+      } catch (e) { return res.status(400).json({ message: e.message }); }
 
     case 'update-proof':
       if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
@@ -119,16 +143,17 @@ export default async function handler(req, res) {
           return res.status(400).json({ message: 'Order number and proof URL are required' });
         }
         // Proof can only change while payment is still pending — not after it was confirmed
-        const { data, error } = await supabase
-          .from('orders')
-          .update({ payment_proof_url: paymentProofUrl })
-          .eq('order_number', orderNumber)
-          .eq('status', 'WAITING FOR PAYMENT')
-          .select('order_number, status, payment_proof_url')
-          .maybeSingle();
-        if (error) throw error;
+        const [data] = await update(
+          'orders',
+          { payment_proof_url: paymentProofUrl },
+          'order_number = ? AND status = ?',
+          [orderNumber, 'WAITING FOR PAYMENT'],
+        );
         if (!data) return res.status(409).json({ message: 'Bukti bayar hanya bisa diupload saat order menunggu pembayaran.' });
-        return res.status(200).json({ success: true, order: data });
+        return res.status(200).json({
+          success: true,
+          order: { order_number: data.order_number, status: data.status, payment_proof_url: data.payment_proof_url },
+        });
       } catch (e) { return res.status(500).json({ message: e.message }); }
 
     case 'request-revision':
@@ -143,12 +168,13 @@ export default async function handler(req, res) {
         if (notes.length < 10) return res.status(400).json({ message: 'Catatan revisi minimal 10 karakter.' });
         if (notes.length > 3000) return res.status(400).json({ message: 'Catatan revisi maksimal 3000 karakter.' });
 
-        const { data: order, error: orderError } = await supabase
-          .from('orders')
-          .select('id, status, revision_count, revision_notes, review_url, approved_at, package_details, selected_package')
-          .eq('order_number', orderNumber)
-          .single();
-        if (orderError || !order) return res.status(404).json({ message: 'Order not found' });
+        const order = await one(
+          'orders',
+          `SELECT id, status, revision_count, revision_notes, review_url, approved_at, package_details, selected_package
+           FROM orders WHERE order_number = ?`,
+          [orderNumber],
+        );
+        if (!order) return res.status(404).json({ message: 'Order not found' });
         if (order.status !== 'REVIEWED') {
           return res.status(400).json({ message: 'Revisi hanya bisa diminta saat draft sedang direview.' });
         }
@@ -156,18 +182,15 @@ export default async function handler(req, res) {
           return res.status(400).json({ message: 'Draft ini sudah kamu setujui. Hubungi kami jika masih ada perubahan.' });
         }
 
-        const { round, revisionNotes } = await buildRevisionEntry(supabase, order, { notes, source: 'client' });
+        const { round, revisionNotes } = await buildRevisionEntry(order, { notes, source: 'client' });
 
         // Guard on status so a double submit (or an admin action meanwhile) can't count the same revision twice
-        const { data, error } = await supabase
-          .from('orders')
-          .update({ status: 'REVISION', revision_count: round, revision_notes: revisionNotes })
-          .eq('id', order.id)
-          .eq('status', 'REVIEWED')
-          .is('approved_at', null)
-          .select()
-          .maybeSingle();
-        if (error) throw error;
+        const [data] = await update(
+          'orders',
+          { status: 'REVISION', revision_count: round, revision_notes: revisionNotes },
+          "id = ? AND status = 'REVIEWED' AND approved_at IS NULL",
+          [order.id],
+        );
         if (!data) return res.status(409).json({ message: 'Permintaan revisi sudah terkirim.' });
 
         return res.status(200).json({ success: true, order: toPublicOrder(data) });
@@ -183,15 +206,12 @@ export default async function handler(req, res) {
         if (!orderNumber) return res.status(400).json({ message: 'Order number is required' });
 
         // Marks the current draft as approved; the admin still completes the order (DONE + final files)
-        const { data, error } = await supabase
-          .from('orders')
-          .update({ approved_at: new Date().toISOString() })
-          .eq('order_number', orderNumber)
-          .eq('status', 'REVIEWED')
-          .is('approved_at', null)
-          .select()
-          .maybeSingle();
-        if (error) throw error;
+        const [data] = await update(
+          'orders',
+          { approved_at: new Date().toISOString() },
+          "order_number = ? AND status = 'REVIEWED' AND approved_at IS NULL",
+          [orderNumber],
+        );
         if (!data) return res.status(409).json({ message: 'Draft hanya bisa disetujui saat sedang direview.' });
 
         return res.status(200).json({ success: true, order: toPublicOrder(data) });
@@ -206,32 +226,22 @@ export default async function handler(req, res) {
         }
 
         // 1. Get order and client details
-        const { data: order, error: orderError } = await supabase
-          .from('orders')
-          .select('*, client_id')
-          .eq('order_number', orderNumber)
-          .single();
-
-        if (orderError || !order) return res.status(404).json({ message: 'Order not found' });
+        const order = await one('orders', 'SELECT * FROM orders WHERE order_number = ?', [orderNumber]);
+        if (!order) return res.status(404).json({ message: 'Order not found' });
         if (order.status !== 'DONE') return res.status(400).json({ message: 'Feedback only allowed for completed orders' });
 
         // 1.5. Prevent Double Claim
-        const { data: existingRef } = await supabase
-          .from('referral_codes')
-          .select('code')
-          .eq('order_id', order.id)
-          .maybeSingle();
-
+        const existingRef = await one('referral_codes', 'SELECT code FROM referral_codes WHERE order_id = ?', [order.id]);
         if (existingRef) {
-          return res.status(200).json({ 
-            success: true, 
+          return res.status(200).json({
+            success: true,
             message: 'Feedback already submitted',
-            referralCode: existingRef.code 
+            referralCode: existingRef.code
           });
         }
 
         // 2. Save Testimonial
-        const { error: testiError } = await supabase.from('testimonials').insert({
+        await insert('testimonials', {
           name: order.full_name,
           title: `Klien ${order.selected_package}`,
           rating: rating,
@@ -240,28 +250,24 @@ export default async function handler(req, res) {
           order_index: 0
         });
 
-        if (testiError) throw testiError;
-
         // 3. Generate Referral Code: REFNAME1234
         const namePart = order.full_name.split(' ')[0].toUpperCase().replace(/[^A-Z0-9]/g, '');
         const randomPart = crypto.randomBytes(2).toString('hex').toUpperCase();
         const referralCode = `REF${namePart}${randomPart}`;
 
         // 4. Save Referral Code
-        const { data: refData, error: refError } = await supabase.from('referral_codes').insert({
+        await insert('referral_codes', {
           code: referralCode,
           order_id: order.id,
           client_id: order.client_id,
           discount_value: 5,
           discount_type: 'percentage'
-        }).select().single();
+        });
 
-        if (refError) throw refError;
-
-        return res.status(200).json({ 
-          success: true, 
+        return res.status(200).json({
+          success: true,
           message: 'Feedback submitted successfully',
-          referralCode: referralCode 
+          referralCode: referralCode
         });
       } catch (e) { return res.status(500).json({ message: e.message }); }
 
@@ -271,23 +277,16 @@ export default async function handler(req, res) {
         const { code } = req.query;
         if (!code) return res.status(400).json({ message: 'Code is required' });
 
-        const { data: voucher, error: vError } = await supabase
-          .from('referral_codes')
-          .select('*, orders!referral_codes_order_id_fkey(full_name)')
-          .eq('code', code.toUpperCase())
-          .maybeSingle();
-
-        if (vError) throw vError;
+        const voucher = await one(
+          'referral_codes',
+          `SELECT r.*, o.full_name AS issuer_name FROM referral_codes r
+           LEFT JOIN orders o ON o.id = r.order_id WHERE r.code = ?`,
+          [code.toUpperCase()],
+        );
         if (!voucher) return res.status(404).json({ message: 'Voucher tidak ditemukan' });
         if (voucher.is_used) return res.status(400).json({ message: 'Voucher sudah pernah digunakan' });
 
-        return res.status(200).json({ 
-          success: true, 
-          voucher: {
-            ...voucher,
-            issuer_name: voucher.orders?.full_name
-          }
-        });
+        return res.status(200).json({ success: true, voucher });
       } catch (e) { return res.status(500).json({ message: e.message }); }
 
     case 'apply-voucher':
@@ -297,35 +296,25 @@ export default async function handler(req, res) {
         if (!orderNumber || !voucherCode) return res.status(400).json({ message: 'Missing fields' });
 
         // 1. Validate voucher AGAIN (security)
-        const { data: voucher, error: vError } = await supabase
-          .from('referral_codes')
-          .select('*')
-          .eq('code', voucherCode.toUpperCase())
-          .maybeSingle();
-
-        if (vError || !voucher) return res.status(404).json({ message: 'Voucher tidak valid' });
+        const voucher = await one('referral_codes', 'SELECT * FROM referral_codes WHERE code = ?', [voucherCode.toUpperCase()]);
+        if (!voucher) return res.status(404).json({ message: 'Voucher tidak valid' });
         if (voucher.is_used) return res.status(400).json({ message: 'Voucher sudah digunakan' });
 
         // 2. Update Order
-        const { error: oError } = await supabase
-          .from('orders')
-          .update({
+        await update(
+          'orders',
+          {
             discount_value: voucher.discount_value,
             discount_type: voucher.discount_type,
             referral_id: voucher.id,
             voucher_code: voucherCode.toUpperCase()
-          })
-          .eq('order_number', orderNumber);
-
-        if (oError) throw oError;
+          },
+          'order_number = ?',
+          [orderNumber],
+        );
 
         // 3. Mark Voucher as used
-        const { error: vuError } = await supabase
-          .from('referral_codes')
-          .update({ is_used: true })
-          .eq('id', voucher.id);
-
-        if (vuError) throw vuError;
+        await update('referral_codes', { is_used: true }, 'id = ?', [voucher.id]);
 
         return res.status(200).json({ success: true, message: 'Voucher berhasil diterapkan' });
       } catch (e) { return res.status(500).json({ message: e.message }); }

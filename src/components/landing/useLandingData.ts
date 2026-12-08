@@ -1,11 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "../../utils/supabase";
 import { resolveImageUrl } from "../../utils/imageResolver";
 import type { FastworkItem, PortfolioItem, TestimonialItem } from "../../types";
 import { FALLBACK_CLIENTS, FALLBACK_TESTIMONIALS } from "./content";
 
 const STALE = 5 * 60 * 1000;
 const RETRY = 1;
+
+/** Public site content from /api/content (rows keep the DB shape, with `service` embedded). */
+async function fetchContent<T = any>(resource: string, params: Record<string, string> = {}): Promise<T> {
+  const query = new URLSearchParams({ resource, ...params });
+  const res = await fetch(`/api/content?${query}`);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.message || `Failed to load ${resource}`);
+  return body.data as T;
+}
 
 // hasTitle=false means the CMS title was empty and `title` holds a generic fallback.
 export type WorkItem = PortfolioItem & { src: string; hasTitle: boolean };
@@ -36,19 +44,6 @@ export type PackageItem = {
 };
 
 const withImage = (items: WorkItem[]) => items.filter((item) => item.src);
-
-// Portfolio rows are fetched with their parent service embedded (portfolios.service_id -> services)
-const WORK_SELECT = "*, service:services(id, slug, title, order_index)";
-
-/**
- * Select portfolio rows with their service; if the relationship doesn't exist yet (migration not run,
- * PostgREST PGRST200) fall back to plain rows so images still show — they just land in "Lainnya".
- */
-const selectWorks = async (build: (select: string) => PromiseLike<{ data: any[] | null; error: any }>) => {
-  const withService = await build(WORK_SELECT);
-  if (withService.error?.code !== "PGRST200") return withService;
-  return build("*");
-};
 
 const mapWorkRow = (row: any): WorkItem => {
   const rawTitle = String(row.title || "").trim();
@@ -104,9 +99,6 @@ export const LEGACY_WORK_CATEGORY_TO_SERVICE: Record<string, string> = {
   management: "social-media-management",
 };
 
-// Pricelist rows are fetched with their parent service embedded (pricelists.service_id -> services)
-const PACKAGE_SELECT = "*, service:services(id, slug, title, order_index)";
-
 const mapPackageRow = (row: any): PackageItem => {
   const service: PackageService | null = row.service
     ? { id: Number(row.service.id), slug: row.service.slug, title: row.service.title, order: Number(row.service.order_index ?? 0) }
@@ -136,11 +128,8 @@ export function usePortfolio(imageOnly = true) {
     staleTime: STALE,
     retry: RETRY,
     queryFn: async (): Promise<WorkItem[]> => {
-      const { data, error } = await selectWorks((select) =>
-        supabase.from("portfolios").select(select).order("order_index", { ascending: true }),
-      );
-      if (error) throw error;
-      return (data || []).map(mapWorkRow);
+      const data = await fetchContent<any[]>("portfolios");
+      return data.map(mapWorkRow);
     },
   });
 }
@@ -152,16 +141,9 @@ export function usePackages(enabled = true) {
     staleTime: STALE,
     retry: RETRY,
     queryFn: async (): Promise<PackageItem[]> => {
-      const { data, error } = await supabase
-        .from("pricelists")
-        .select(PACKAGE_SELECT)
-        .order("order_index", { ascending: true });
-      if (error) throw error;
-      return (data || [])
-        .filter(
-          (row: any) =>
-            Boolean(row.is_show_to_customer) && row.servicename !== "Custom Package",
-        )
+      // Server returns only packages shown to customers (and no "Custom Package")
+      const data = await fetchContent<any[]>("packages");
+      return data
         .map(mapPackageRow)
         // Group by service (CMS service order), then CMS package order; packages without a service last
         .sort((a, b) => (a.service?.order ?? Number.MAX_SAFE_INTEGER) - (b.service?.order ?? Number.MAX_SAFE_INTEGER));
@@ -188,13 +170,9 @@ export function useServices() {
     staleTime: STALE,
     retry: RETRY,
     queryFn: async (): Promise<ServicesData> => {
-      const servicesRes = await supabase
-        .from("services")
-        .select("id, slug, title, description, included")
-        .order("order_index", { ascending: true });
-      if (servicesRes.error) throw servicesRes.error;
+      const data = await fetchContent<any[]>("services");
       return {
-        services: (servicesRes.data || []).map((row: any) => ({
+        services: data.map((row: any) => ({
           id: Number(row.id),
           slug: row.slug,
           title: row.title,
@@ -214,21 +192,9 @@ export function usePackageDetail(slug: string | undefined) {
     staleTime: STALE,
     retry: RETRY,
     queryFn: async (): Promise<{ pkg: PackageItem | null; works: WorkItem[] }> => {
-      let { data: row, error } = await supabase.from("pricelists").select(PACKAGE_SELECT).eq("slug", slug).maybeSingle();
-      if (error) throw error;
-      if (!row) {
-        const byName = await supabase.from("pricelists").select(PACKAGE_SELECT).eq("servicename", slug).maybeSingle();
-        if (byName.error) throw byName.error;
-        row = byName.data;
-      }
-      if (!row) return { pkg: null, works: [] };
-
-      const { data: workRows, error: workError } = await selectWorks((select) =>
-        supabase.from("portfolios").select(select).eq("pricelist_id", row.id).order("order_index", { ascending: true }),
-      );
-      if (workError) throw workError;
-
-      return { pkg: mapPackageRow(row), works: (workRows || []).map(mapWorkRow) };
+      const { pkg, works } = await fetchContent<{ pkg: any; works: any[] }>("package", { slug: slug! });
+      if (!pkg) return { pkg: null, works: [] };
+      return { pkg: mapPackageRow(pkg), works: works.map(mapWorkRow) };
     },
   });
 }
@@ -240,11 +206,8 @@ export function useClientLogos() {
     retry: RETRY,
     placeholderData: FALLBACK_CLIENTS,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("client_logos")
-        .select("full_name, photo_url");
-      if (error) throw error;
-      const mapped = (data || [])
+      const data = await fetchContent<any[]>("client-logos");
+      const mapped = data
         .filter((row: any) => row.photo_url)
         .map((row: any) => ({ name: row.full_name as string, src: row.photo_url as string }));
       return mapped.length > 0 ? mapped : FALLBACK_CLIENTS;
@@ -259,13 +222,8 @@ export function useLandingTestimonials() {
     retry: RETRY,
     placeholderData: FALLBACK_TESTIMONIALS as TestimonialItem[],
     queryFn: async (): Promise<TestimonialItem[]> => {
-      const { data, error } = await supabase
-        .from("testimonials")
-        .select("*")
-        .eq("is_show", true)
-        .order("order_index", { ascending: true });
-      if (error) throw error;
-      const rows = (data || []).map((row: any) => ({
+      const data = await fetchContent<any[]>("testimonials");
+      const rows = data.map((row: any) => ({
         ...row,
         testimony: String(row.testimony || "").replace(/^["“]|["”]$/g, ""),
       }));
@@ -280,12 +238,7 @@ export function useFastwork() {
     staleTime: STALE,
     retry: RETRY,
     queryFn: async (): Promise<FastworkItem[]> => {
-      const { data, error } = await supabase
-        .from("fastwork_items")
-        .select("*")
-        .order("id");
-      if (error) throw error;
-      return data || [];
+      return fetchContent<FastworkItem[]>("fastwork");
     },
   });
 }

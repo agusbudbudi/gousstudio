@@ -1,9 +1,8 @@
-import { createClient } from '@supabase/supabase-js';
+import { one } from './_lib/db.js';
 
 export default async function handler(req, res) {
   const { action } = req.query;
-  const { PAKASIR_API_KEY, VITE_PAKASIR_SLUG, SUPABASE_URL, VITE_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-  const effectiveUrl = SUPABASE_URL || VITE_SUPABASE_URL;
+  const { PAKASIR_API_KEY, VITE_PAKASIR_SLUG } = process.env;
 
   // Note: simulate-payment is in api/simulate-payment.js (dev-only, excluded via .vercelignore)
 
@@ -14,17 +13,9 @@ export default async function handler(req, res) {
       if (!order_id) return res.status(400).json({ message: 'Missing order_id' });
 
       try {
-        const supabase = createClient(effectiveUrl, SUPABASE_SERVICE_ROLE_KEY);
-
-        // Properly capture error — .single() throws PGRST116 if 0 rows found
-        const { data: order, error: orderError } = await supabase
-          .from('orders')
-          .select('price, final_price')
-          .eq('order_number', order_id)
-          .single();
-
-        if (orderError || !order) {
-          return res.status(404).json({ message: 'Order not found', detail: orderError?.message });
+        const order = await one('orders', 'SELECT price, final_price FROM orders WHERE order_number = ?', [order_id]);
+        if (!order) {
+          return res.status(404).json({ message: 'Order not found' });
         }
 
         const amount = order.final_price ?? order.price ?? 0;
