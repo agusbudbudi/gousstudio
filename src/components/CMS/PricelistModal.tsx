@@ -241,11 +241,11 @@ const PricelistModal: React.FC<PricelistModalProps> = ({
             <label className="text-xs font-bold text-ink/70 ml-1">
               Revisi Unlimited?
             </label>
-            <label className="flex items-center gap-3 px-4 py-2.5 bg-paper border border-ink/10 rounded-[10px] cursor-pointer hover:border-violet-400 transition-all group">
+            <label className="flex items-center gap-3 px-4 py-2.5 bg-paper border border-ink/[0.07] rounded-[6px] cursor-pointer hover:border-violet-400 transition-all group">
               <input
                 type="checkbox"
                 {...register("isrevisionunlimited")}
-                className="w-5 h-5 accent-violet-600 rounded-[10px]"
+                className="w-5 h-5 accent-violet-600 rounded-[6px]"
               />
               <span className="text-sm font-bold text-ink">
                 Unlimited
@@ -259,13 +259,13 @@ const PricelistModal: React.FC<PricelistModalProps> = ({
           <label className="text-xs font-bold text-ink/70 ml-1">
             Tampilkan ke Customer?
           </label>
-          <div className="flex items-center gap-2 p-1 bg-white border border-ink/10 rounded-full w-fit">
+          <div className="flex items-center gap-2 p-1 bg-white border border-ink/[0.07] rounded-[8px] w-fit">
             <button
               type="button"
               onClick={() =>
                 setValue("isShowToCustomer", true, { shouldValidate: true })
               }
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[6px] text-sm font-semibold transition-colors duration-200 ${
                 isShowToCustomer
                   ? "bg-emerald-600 !text-white"
                   : "text-muted hover:text-ink"
@@ -279,7 +279,7 @@ const PricelistModal: React.FC<PricelistModalProps> = ({
               onClick={() =>
                 setValue("isShowToCustomer", false, { shouldValidate: true })
               }
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[6px] text-sm font-semibold transition-colors duration-200 ${
                 !isShowToCustomer
                   ? "bg-ink !text-paper"
                   : "text-muted hover:text-ink"
@@ -328,7 +328,7 @@ const PricelistModal: React.FC<PricelistModalProps> = ({
             {deliverables.map((d: any, i: number) => (
               <div
                 key={i}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 bg-paper/50 border border-ink/[0.06] rounded-[10px] group hover:border-violet-200 transition-all"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 bg-paper/50 border border-ink/[0.045] rounded-[6px] group hover:border-violet-200 transition-all"
               >
                 <span className="text-sm font-medium text-ink flex-1">
                   {d}

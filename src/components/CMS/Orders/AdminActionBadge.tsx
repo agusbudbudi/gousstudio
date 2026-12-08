@@ -16,7 +16,7 @@ const AdminActionBadge: React.FC<{ order: OrderItem; className?: string }> = ({ 
   return (
     <span
       title="Butuh aksi admin"
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TONES[action.key]} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] border px-2 py-0.5 text-[11px] font-semibold ${TONES[action.key]} ${className}`}
     >
       <BellDot size={12} aria-hidden />
       {action.label}

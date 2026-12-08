@@ -56,7 +56,7 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ order, package
             {CONFIG.COMPANY_LOGO && (
               <img src={CONFIG.COMPANY_LOGO} alt="" className="h-11 w-11 object-contain" />
             )}
-            <p className="gs-display text-[28px] font-extrabold leading-none">
+            <p className="gs-display text-[28px] font-bold leading-none">
               Gous<span className="text-[#7c3aed]">Studio</span>
             </p>
           </div>
@@ -68,7 +68,7 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ order, package
         </div>
 
         <div className="text-right">
-          <p className="gs-display text-[44px] font-extrabold leading-none">
+          <p className="gs-display text-[44px] font-bold leading-none">
             {isProforma ? "Proforma" : "Invoice"}
             <span className="text-[#7c3aed]">.</span>
           </p>
@@ -151,7 +151,7 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ order, package
           )}
           <div className="flex items-end justify-between border-t border-[#0b0a12] pt-4">
             <dt className="gs-label text-[11px]">Total</dt>
-            <dd className="gs-display text-[32px] font-extrabold leading-none tabular-nums">
+            <dd className="gs-display text-[32px] font-bold leading-none tabular-nums">
               {Number(order.final_price) === 0 ? "Gratis" : formatPrice(order.final_price || 0)}
             </dd>
           </div>
@@ -202,7 +202,7 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ order, package
 
       {/* Footer */}
       <footer className="mt-auto pt-12 text-center">
-        <p className="gs-display text-[20px] font-extrabold">Terima kasih sudah memercayakan desain Anda kepada kami.</p>
+        <p className="gs-display text-[20px] font-bold">Terima kasih sudah memercayakan desain Anda kepada kami.</p>
         <p className="gs-label mt-3 text-[10px] text-[#5b5966]">{CONFIG.COMPANY_NAME} · Creative Design Studio</p>
       </footer>
 

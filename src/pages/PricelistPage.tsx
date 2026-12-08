@@ -130,7 +130,7 @@ const PricelistPage = () => {
             <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
               <div className="md:col-span-8">
                 <Eyebrow index="01" className="text-muted">Pricelist</Eyebrow>
-                <h1 id="pricelist-title" className="gs-display mt-5 text-[clamp(2.75rem,8vw,6.25rem)] font-extrabold text-ink">
+                <h1 id="pricelist-title" className="gs-display mt-5 text-[clamp(2.75rem,8vw,6.25rem)] font-bold text-ink">
                   {["Harga jelas,", "kualitas studio."].map((line, i) => (
                     <span key={line} className="block overflow-hidden pb-[0.06em]">
                       <motion.span
@@ -267,7 +267,7 @@ const PricelistPage = () => {
                 {categories.map((c, i) => (
                   <section key={c.id} aria-labelledby={`cat-${i}`}>
                     <Reveal className="mb-8 flex items-end justify-between gap-6 border-b border-ink/10 pb-5">
-                      <h2 id={`cat-${i}`} className="gs-display text-[clamp(1.875rem,4vw,3rem)] font-extrabold text-ink">
+                      <h2 id={`cat-${i}`} className="gs-display text-[clamp(1.875rem,4vw,3rem)] font-bold text-ink">
                         {c.label}
                       </h2>
                       <span className="gs-label shrink-0 pb-2 text-muted">

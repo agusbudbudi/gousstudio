@@ -82,7 +82,7 @@ const FaqSection: React.FC<{ index?: string }> = ({ index = "08" }) => {
       <Reveal className="md:col-span-4">
         <div className="md:sticky md:top-28">
           <Eyebrow index={index} className="text-muted">FAQ</Eyebrow>
-          <h2 id="faq-title" className="gs-display mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold text-ink">
+          <h2 id="faq-title" className="gs-display mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold text-ink">
             Pertanyaan yang sering muncul.
           </h2>
           <p className="mt-5 max-w-[34ch] text-muted">Nggak nemu jawabannya? Tanya langsung, kami balas kurang dari 24 jam.</p>

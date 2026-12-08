@@ -62,7 +62,7 @@ export const BrandLogo: React.FC<{
       className={`${LOGO_SIZES[size].mark} shrink-0 object-contain`}
     />
     {wordmark && (
-      <span className={`gs-display font-extrabold tracking-tight ${LOGO_SIZES[size].text} ${onDark ? "text-paper" : "text-ink"}`}>
+      <span className={`gs-display font-bold tracking-tight ${LOGO_SIZES[size].text} ${onDark ? "text-paper" : "text-ink"}`}>
         Gous<span className={onDark ? "text-violet-400" : "text-violet-600"}>Studio</span>
       </span>
     )}
@@ -97,7 +97,7 @@ export const SectionHeader: React.FC<{
       </Eyebrow>
       <h2
         id={id}
-        className={`gs-display mt-5 text-[clamp(2.25rem,5.5vw,4.25rem)] font-extrabold ${
+        className={`gs-display mt-5 text-[clamp(2.25rem,5.5vw,4.25rem)] font-bold ${
           dark ? "text-paper" : "text-ink"
         }`}
       >

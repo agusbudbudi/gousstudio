@@ -69,7 +69,7 @@ export const PackageCard: React.FC<{
             {formatRupiah(pkg.retailPrice)}
           </p>
         )}
-        <p className="gs-display text-[40px] font-extrabold tabular-nums">{formatRupiah(pkg.finalPrice)}</p>
+        <p className="gs-display text-[40px] font-bold tabular-nums">{formatRupiah(pkg.finalPrice)}</p>
       </div>
 
       <div className={`mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm ${highlighted ? "text-paper/75" : "text-muted"}`}>
@@ -131,7 +131,7 @@ export const CustomProjectBanner: React.FC = () => (
     <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-600/40 blur-3xl" />
     <div className="relative md:col-span-8">
       <p className="gs-label text-violet-300">Custom Project</p>
-      <h3 className="gs-display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold">Kebutuhanmu nggak ada di paket?</h3>
+      <h3 className="gs-display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold">Kebutuhanmu nggak ada di paket?</h3>
       <p className="mt-4 max-w-[52ch] leading-relaxed text-paper/75">
         Kami bisa susun penawaran khusus untuk project spesifik atau kerja sama jangka panjang — disesuaikan
         dengan budget dan target bisnismu.

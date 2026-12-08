@@ -179,7 +179,7 @@ const PortfolioPage = () => {
                 <Eyebrow className="text-muted">Portfolio</Eyebrow>
                 <h1
                   id="portfolio-title"
-                  className="gs-display mt-5 text-[clamp(2.75rem,8vw,6.25rem)] font-extrabold text-ink"
+                  className="gs-display mt-5 text-[clamp(2.75rem,8vw,6.25rem)] font-bold text-ink"
                 >
                   {['Karya yang', 'bicara sendiri.'].map((line, i) => (
                     <span key={line} className="block overflow-hidden pb-[0.06em]">

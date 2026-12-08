@@ -76,7 +76,7 @@ const OrderCard: React.FC<{ pkg: PackageItem; name: string }> = ({ pkg, name }) 
         )}
       </div>
       {discount > 0 && <p className="mt-3 text-sm text-muted line-through">{formatRupiah(pkg.retailPrice)}</p>}
-      <p className="gs-display mt-1 text-[clamp(2.5rem,4vw,3.25rem)] font-extrabold tabular-nums text-ink">
+      <p className="gs-display mt-1 text-[clamp(2.5rem,4vw,3.25rem)] font-bold tabular-nums text-ink">
         {formatRupiah(pkg.finalPrice)}
       </p>
 
@@ -211,7 +211,7 @@ const PricelistDetailPage = () => {
       <section id="top" className="pb-24 pt-24 md:pt-32">
         <Container>
           <Eyebrow className="text-muted">Pricelist</Eyebrow>
-          <h1 className="gs-display mt-5 max-w-[16ch] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold text-ink">
+          <h1 className="gs-display mt-5 max-w-[16ch] text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-ink">
             {isError ? "Paket gagal dimuat." : "Paket tidak ditemukan."}
           </h1>
           <p className="mt-5 max-w-[48ch] text-muted">
@@ -300,7 +300,7 @@ const PricelistDetailPage = () => {
                   <span className="gs-label rounded-full bg-violet-600 px-3 py-1.5 text-[#fff]">Best Value</span>
                 )}
               </div>
-              <h1 id="pkg-title" className="gs-display mt-5 text-[clamp(2.5rem,6.5vw,5rem)] font-extrabold text-ink">
+              <h1 id="pkg-title" className="gs-display mt-5 text-[clamp(2.5rem,6.5vw,5rem)] font-bold text-ink">
                 <span className="block overflow-hidden pb-[0.06em]">
                   <motion.span
                     className="block"
@@ -460,7 +460,7 @@ const PricelistDetailPage = () => {
         <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
           <Reveal className="md:col-span-4">
             <Eyebrow className="text-muted">FAQ paket</Eyebrow>
-            <h2 id="pkg-faq-title" className="gs-display mt-5 text-[clamp(2rem,4vw,3rem)] font-extrabold text-ink">
+            <h2 id="pkg-faq-title" className="gs-display mt-5 text-[clamp(2rem,4vw,3rem)] font-bold text-ink">
               Sebelum kamu order.
             </h2>
           </Reveal>

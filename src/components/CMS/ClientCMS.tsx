@@ -282,7 +282,7 @@ const ClientCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Client gagal dimuat"
             description={error}
             action={
@@ -295,10 +295,10 @@ const ClientCMS: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start h-full min-h-0 overflow-y-auto custom-scrollbar pt-6 pb-6">
             {/* Left Panel: Client Info */}
             <div className="lg:col-span-4 flex flex-col gap-4">
-              <div className="bg-white border border-ink/10 rounded-[20px] overflow-hidden flex flex-col shrink-0">
+              <div className="bg-white border border-ink/[0.07] rounded-[12px] overflow-hidden flex flex-col shrink-0">
                 {/* Top: Avatar, Name & Actions */}
-                <div className="p-5 flex items-center gap-3 border-b border-ink/[0.06] shrink-0">
-                  <div className="w-12 h-12 shrink-0 rounded-[14px] overflow-hidden bg-violet-600/10 border border-ink/[0.06] flex items-center justify-center">
+                <div className="p-5 flex items-center gap-3 border-b border-ink/[0.045] shrink-0">
+                  <div className="w-12 h-12 shrink-0 rounded-[8px] overflow-hidden bg-violet-600/10 border border-ink/[0.045] flex items-center justify-center">
                     {selectedClient.photo_url ? (
                       <img
                         src={selectedClient.photo_url}
@@ -367,7 +367,7 @@ const ClientCMS: React.FC = () => {
 
                 {/* Notes */}
                 <div className="px-5 pb-5">
-                  <div className="flex flex-col gap-2 p-4 bg-paper/80 rounded-[14px] border border-ink/[0.03]">
+                  <div className="flex flex-col gap-2 p-4 bg-paper/80 rounded-[8px] border border-ink/[0.025]">
                     <label className="gs-label text-[10px] text-muted flex items-center gap-1.5">
                       <FileText size={12} className="text-ink/45" />
                       Customer Notes
@@ -401,13 +401,13 @@ const ClientCMS: React.FC = () => {
                   }).format(n);
 
                 return (
-                  <div className="bg-white border border-ink/10 rounded-[20px] overflow-hidden flex flex-col shrink-0">
-                    <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center gap-2">
+                  <div className="bg-white border border-ink/[0.07] rounded-[12px] overflow-hidden flex flex-col shrink-0">
+                    <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center gap-2">
                       <ShoppingBag size={12} className="text-ink/45" />
                       <h3 className="gs-label text-ink">Customer Value</h3>
                     </div>
 
-                    <div className="grid grid-cols-2 divide-x divide-ink/[0.06] border-b border-ink/[0.06]">
+                    <div className="grid grid-cols-2 divide-x divide-ink/[0.045] border-b border-ink/[0.045]">
                       <div className="px-5 py-4 min-w-0">
                         <span className="text-xs font-medium text-muted block mb-1">
                           Total Transactions
@@ -440,8 +440,8 @@ const ClientCMS: React.FC = () => {
 
               {/* Portal Magic Link Card */}
               {!isNew && (
-                <div className="bg-white border border-ink/10 rounded-[20px] overflow-hidden flex flex-col shrink-0">
-                  <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center gap-2">
+                <div className="bg-white border border-ink/[0.07] rounded-[12px] overflow-hidden flex flex-col shrink-0">
+                  <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center gap-2">
                     <Link size={12} className="text-ink/45" />
                     <h3 className="gs-label text-ink">Client Portal Link</h3>
                   </div>
@@ -453,13 +453,13 @@ const ClientCMS: React.FC = () => {
                     {selectedClient.magic_link_token ? (
                       <button
                         onClick={handleCopyMagicLink}
-                        className="flex items-center justify-center gap-2 w-full py-2.5 bg-paper hover:bg-ink/5 border border-ink/15 hover:border-ink/40 text-ink rounded-full transition-colors font-semibold text-sm cursor-pointer"
+                        className="flex items-center justify-center gap-2 w-full py-2.5 bg-paper hover:bg-ink/5 border border-ink/10 hover:border-ink/40 text-ink rounded-[8px] transition-colors font-semibold text-sm cursor-pointer"
                       >
                         <Copy size={16} />
                         Salin Magic Link
                       </button>
                     ) : (
-                      <div className="flex items-center gap-2 px-3 py-2 bg-amber-50 text-amber-600 rounded-[10px] text-xs font-medium border border-amber-100">
+                      <div className="flex items-center gap-2 px-3 py-2 bg-amber-50 text-amber-600 rounded-[6px] text-xs font-medium border border-amber-100">
                         <Loader2 size={14} className="motion-safe:animate-spin" />
                         Menunggu token generated di database...
                       </div>
@@ -470,8 +470,8 @@ const ClientCMS: React.FC = () => {
             </div>
 
             {/* Right Panel: Order History */}
-            <div className="lg:col-span-8 min-w-0 bg-white border border-ink/10 rounded-[20px] overflow-hidden flex flex-col">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between">
+            <div className="lg:col-span-8 min-w-0 bg-white border border-ink/[0.07] rounded-[12px] overflow-hidden flex flex-col">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <Clock size={12} className="text-ink/45" />
                   History Order
@@ -487,13 +487,13 @@ const ClientCMS: React.FC = () => {
                 {loadingOrders ? (
                   <div className="space-y-3" role="status" aria-label="Memuat history order">
                     {[0, 1, 2].map((i) => (
-                      <div key={i} className="flex items-center gap-4 rounded-[14px] border border-ink/10 p-4">
-                        <CMSSkeleton className="h-10 w-10 !rounded-full" />
+                      <div key={i} className="flex items-center gap-4 rounded-[8px] border border-ink/[0.07] p-4">
+                        <CMSSkeleton className="h-10 w-10 !rounded-[8px]" />
                         <div className="flex-1 space-y-2">
                           <CMSSkeleton className={`h-3 ${["w-1/3", "w-1/2", "w-2/5"][i]}`} />
                           <CMSSkeleton className="h-2.5 w-1/4" />
                         </div>
-                        <CMSSkeleton className="h-5 w-20 !rounded-full" />
+                        <CMSSkeleton className="h-5 w-20 !rounded-[6px]" />
                       </div>
                     ))}
                   </div>
@@ -514,7 +514,7 @@ const ClientCMS: React.FC = () => {
                         Harga
                       </CMSTableHeaderCell>
                     </CMSTableHeader>
-                    <tbody className="divide-y divide-ink/[0.04]">
+                    <tbody className="divide-y divide-ink/[0.03]">
                       {clientOrders.map((order) => (
                         <CMSTableRow key={order.id} className="cursor-default">
                           <CMSTableCell>
@@ -598,7 +598,7 @@ const ClientCMS: React.FC = () => {
                   </CMSTableHeaderCell>
                   <CMSTableHeaderCell />
                 </CMSTableHeader>
-                <tbody className="divide-y divide-ink/[0.04]">
+                <tbody className="divide-y divide-ink/[0.03]">
                   {filteredClients.map((client) => (
                     <CMSTableRow key={client.id}>
                       <CMSTableCell>
@@ -623,7 +623,7 @@ const ClientCMS: React.FC = () => {
                       </CMSTableCell>
                       <CMSTableCell>
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 min-w-[2rem] min-h-[2rem] rounded-full overflow-hidden bg-violet-600/10 flex items-center justify-center shrink-0 border border-ink/[0.06]">
+                          <div className="w-8 h-8 min-w-[2rem] min-h-[2rem] rounded-[8px] overflow-hidden bg-violet-600/10 flex items-center justify-center shrink-0 border border-ink/[0.045]">
                             {client.photo_url ? (
                               <img
                                 src={client.photo_url}

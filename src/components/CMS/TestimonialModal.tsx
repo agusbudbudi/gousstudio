@@ -154,7 +154,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
               Avatar
             </label>
             <div className="relative group">
-              <div className="w-24 h-24 rounded-[20px] bg-ink/5 border-1 border-dashed border-ink/20 flex items-center justify-center overflow-hidden relative">
+              <div className="w-24 h-24 rounded-[12px] bg-ink/5 border-1 border-dashed border-ink/[0.13] flex items-center justify-center overflow-hidden relative">
                 {avatarPreview ? (
                   <img
                     src={avatarPreview}
@@ -182,7 +182,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
                     setAvatarPreview(null);
                     setValue("avatar_url", "");
                   }}
-                  className="absolute -top-1 -right-1 w-6 h-6 bg-rose-500 !text-white rounded-full flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer"
+                  className="absolute -top-1 -right-1 w-6 h-6 bg-rose-500 !text-white rounded-[6px] flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer"
                 >
                   <X size={12} />
                 </button>
@@ -223,7 +223,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
           <label className="gs-label text-[11px] text-muted ml-1">
             Rating
           </label>
-          <div className="flex items-center gap-1.5 p-3 bg-paper rounded-[14px] border border-ink/10 w-fit">
+          <div className="flex items-center gap-1.5 p-3 bg-paper rounded-[8px] border border-ink/[0.07] w-fit">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
@@ -267,11 +267,11 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
           <label className="gs-label text-[11px] text-muted ml-1">
             Status Tampilan
           </label>
-          <div className="flex items-center gap-2 p-1 bg-white border border-ink/10 rounded-full w-fit">
+          <div className="flex items-center gap-2 p-1 bg-white border border-ink/[0.07] rounded-[8px] w-fit">
             <button
               type="button"
               onClick={() => setValue("is_show", true)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[6px] text-sm font-semibold transition-colors duration-200 ${
                 isShow
                   ? "bg-emerald-600 !text-white"
                   : "text-muted hover:text-ink"
@@ -283,7 +283,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
             <button
               type="button"
               onClick={() => setValue("is_show", false)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[6px] text-sm font-semibold transition-colors duration-200 ${
                 !isShow
                   ? "bg-ink !text-paper"
                   : "text-muted hover:text-ink"

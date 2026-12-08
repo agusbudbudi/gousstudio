@@ -18,7 +18,7 @@ const CMSViewItem: React.FC<CMSViewItemProps> = ({
 }) => {
   return (
     <div
-      className={`flex justify-between py-2.5 px-1 border-b border-ink/[0.06] last:border-0 ${className}`}
+      className={`flex justify-between py-2.5 px-1 border-b border-ink/[0.045] last:border-0 ${className}`}
     >
       <span className="text-sm font-medium text-muted">{label}</span>
       <div className="flex flex-col items-end gap-1 text-right">

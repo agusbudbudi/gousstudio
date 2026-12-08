@@ -122,7 +122,7 @@ const ClientPortal: React.FC = () => {
             {client.photo_url ? (
               <img src={client.photo_url} alt={client.full_name} className="h-full w-full object-contain" />
             ) : (
-              <span className="gs-display text-[28px] font-extrabold text-violet-600">
+              <span className="gs-display text-[28px] font-bold text-violet-600">
                 {client.full_name.charAt(0).toUpperCase()}
               </span>
             )}
@@ -131,7 +131,7 @@ const ClientPortal: React.FC = () => {
             <Eyebrow className="text-muted">
               Client Portal
             </Eyebrow>
-            <h1 className="gs-display mt-3 text-[clamp(2rem,5vw,3.5rem)] font-extrabold text-ink">
+            <h1 className="gs-display mt-3 text-[clamp(2rem,5vw,3.5rem)] font-bold text-ink">
               Halo, {client.full_name.split(" ")[0]}.
             </h1>
             {client.company && (
@@ -147,13 +147,13 @@ const ClientPortal: React.FC = () => {
             <dt className="gs-label flex items-center gap-1.5 text-[10px] text-muted">
               <TrendingUp size={12} aria-hidden /> Total Investasi
             </dt>
-            <dd className="gs-display mt-2 text-[22px] font-extrabold tabular-nums text-ink">{formatIDR(totalSpent)}</dd>
+            <dd className="gs-display mt-2 text-[22px] font-bold tabular-nums text-ink">{formatIDR(totalSpent)}</dd>
           </div>
           <div className="bg-white px-5 py-4">
             <dt className="gs-label flex items-center gap-1.5 text-[10px] text-muted">
               <LayoutDashboard size={12} aria-hidden /> Order Aktif
             </dt>
-            <dd className="gs-display mt-2 text-[22px] font-extrabold tabular-nums text-violet-700">{activeOrders}</dd>
+            <dd className="gs-display mt-2 text-[22px] font-bold tabular-nums text-violet-700">{activeOrders}</dd>
           </div>
         </dl>
       </header>
@@ -172,7 +172,7 @@ const ClientPortal: React.FC = () => {
           {orders.length === 0 ? (
             // In-section empty state, straight on paper (no card)
             <div className="mt-8">
-              <p className="gs-display text-[clamp(1.875rem,4vw,2.5rem)] font-extrabold text-ink">Belum ada order.</p>
+              <p className="gs-display text-[clamp(1.875rem,4vw,2.5rem)] font-bold text-ink">Belum ada order.</p>
               <p className="mt-2 max-w-[44ch] text-muted">Riwayat project Anda akan muncul di sini.</p>
               <Link to="/pricelist" className={`${buttonClass("primary")} mt-6`}>
                 Lihat Layanan
@@ -260,7 +260,7 @@ const ClientPortal: React.FC = () => {
               <h2 id="portal-vouchers" className="gs-label flex items-center gap-2 text-paper/60">
                 <Gift size={14} className="text-violet-300" aria-hidden /> Voucher & Promo
               </h2>
-              <p className="gs-display mt-3 text-[26px] font-extrabold">Untuk order berikutnya.</p>
+              <p className="gs-display mt-3 text-[26px] font-bold">Untuk order berikutnya.</p>
               <p className="mt-2 text-sm leading-relaxed text-paper/60">
                 Masukkan kode saat memesan project baru untuk mendapat diskon.
               </p>
@@ -272,7 +272,7 @@ const ClientPortal: React.FC = () => {
                     className="flex items-center justify-between gap-3 rounded-[14px] border border-dashed border-paper/20 bg-paper/[0.04] py-3 pl-4 pr-3"
                   >
                     <div className="min-w-0">
-                      <p className="gs-display text-[22px] font-extrabold">
+                      <p className="gs-display text-[22px] font-bold">
                         {voucher.discount_type === "percentage"
                           ? `${voucher.discount_value}% OFF`
                           : formatIDR(voucher.discount_value)}

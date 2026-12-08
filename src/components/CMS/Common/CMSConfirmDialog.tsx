@@ -61,7 +61,7 @@ export const useConfirm = () => {
     >
       <div className="flex items-start gap-4">
         {options?.destructive && (
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-100 bg-rose-50 text-rose-600">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-rose-100 bg-rose-50 text-rose-600">
             <AlertTriangle size={18} />
           </span>
         )}

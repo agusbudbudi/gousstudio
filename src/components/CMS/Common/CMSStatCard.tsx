@@ -17,11 +17,11 @@ const CMSStatCard: React.FC<CMSStatCardProps> = ({
   className = "",
 }) => {
   return (
-    <div className={`bg-white border border-ink/10 rounded-[16px] p-4 flex items-center gap-3 transition-colors ${className}`}>
-      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border ${
+    <div className={`bg-white border border-ink/[0.07] rounded-[10px] p-4 flex items-center gap-3 transition-colors ${className}`}>
+      <div className={`w-10 h-10 rounded-[8px] flex items-center justify-center shrink-0 border ${
         variant === "brand"
           ? "bg-violet-50 border-violet-100 text-violet-600"
-          : "bg-paper border-ink/10 text-ink/40"
+          : "bg-paper border-ink/[0.07] text-ink/40"
       }`}>
         <Icon size={18} />
       </div>
@@ -31,7 +31,7 @@ const CMSStatCard: React.FC<CMSStatCardProps> = ({
         }`}>
           {label}
         </p>
-        <p className="gs-display text-[22px] font-extrabold text-ink mt-1">
+        <p className="gs-display text-[22px] font-bold text-ink mt-1">
           {value}
         </p>
       </div>

@@ -85,7 +85,7 @@ const readCollapsed = () => {
 
 // Tooltip shown next to icons when the sidebar is collapsed
 const Tooltip: React.FC<{ label: string }> = ({ label }) => (
-  <span className="pointer-events-none absolute left-full z-[100] ml-3 -translate-x-1 whitespace-nowrap rounded-[8px] bg-ink px-2.5 py-1.5 text-xs font-medium text-paper opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+  <span className="pointer-events-none absolute left-full z-[100] ml-3 -translate-x-1 whitespace-nowrap rounded-[6px] bg-ink px-2.5 py-1.5 text-xs font-medium text-paper opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
     {label}
   </span>
 );
@@ -102,7 +102,7 @@ const NavButton: React.FC<{
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
       aria-label={isCollapsed ? item.label : undefined}
-      className={`group relative flex h-10 items-center rounded-[10px] text-sm transition-colors duration-200 ${
+      className={`group relative flex h-10 items-center rounded-[6px] text-sm transition-colors duration-200 ${
         isCollapsed ? "w-10 justify-center" : "w-full gap-3 px-3"
       } ${isActive ? "font-semibold text-ink" : "font-medium text-muted hover:bg-ink/[0.04] hover:text-ink"}`}
     >
@@ -111,7 +111,7 @@ const NavButton: React.FC<{
         <motion.span
           layoutId="cms-nav-pill"
           transition={{ duration: 0.35, ease: EASE }}
-          className="absolute inset-0 rounded-[10px] border border-violet-200 bg-violet-50"
+          className="absolute inset-0 rounded-[6px] border border-violet-200 bg-violet-50"
         />
       )}
       <Icon
@@ -155,7 +155,7 @@ const CMSContent: React.FC<CMSContentProps> = ({ onLogout, children }) => {
   const activePage =
     ALL_ITEMS.find((item) => location.pathname.includes(`/${item.id}`))?.id ?? "orders";
 
-  const footerButton = `group relative flex h-10 items-center rounded-[10px] text-sm font-medium transition-colors duration-200 ${
+  const footerButton = `group relative flex h-10 items-center rounded-[6px] text-sm font-medium transition-colors duration-200 ${
     isCollapsed ? "w-10 justify-center" : "w-full gap-3 px-3"
   }`;
 
@@ -188,11 +188,11 @@ const CMSContent: React.FC<CMSContentProps> = ({ onLogout, children }) => {
             isDesktop
               ? `${isCollapsed ? "w-[4.5rem]" : "w-[13.5rem]"} relative z-20 transition-[width]`
               : `fixed inset-y-0 left-0 z-50 w-[15rem] transition-transform ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`
-          } flex shrink-0 flex-col border-r border-ink/10 bg-white duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`}
+          } flex shrink-0 flex-col border-r border-ink/[0.07] bg-white duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`}
         >
           {/* Wordmark — same height as the page header so the two lines align */}
           <div
-            className={`flex h-[58px] shrink-0 items-center border-b border-ink/10 ${isCollapsed ? "justify-center" : "px-5"}`}
+            className={`flex h-[58px] shrink-0 items-center border-b border-ink/[0.07] ${isCollapsed ? "justify-center" : "px-5"}`}
           >
             {isCollapsed ? (
               <BrandLogo wordmark={false} size="sm" />
@@ -206,7 +206,7 @@ const CMSContent: React.FC<CMSContentProps> = ({ onLogout, children }) => {
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Tutup menu"
-                className="-mr-2 flex h-9 w-9 items-center justify-center rounded-full text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink"
+                className="-mr-2 flex h-9 w-9 items-center justify-center rounded-[8px] text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink"
               >
                 <X size={18} />
               </button>
@@ -243,7 +243,7 @@ const CMSContent: React.FC<CMSContentProps> = ({ onLogout, children }) => {
             ))}
           </nav>
 
-          <div className={`space-y-1 border-t border-ink/10 py-3 ${isCollapsed ? "flex flex-col items-center px-3.5" : "px-3"}`}>
+          <div className={`space-y-1 border-t border-ink/[0.07] py-3 ${isCollapsed ? "flex flex-col items-center px-3.5" : "px-3"}`}>
             <a
               href="/"
               target="_blank"

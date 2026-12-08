@@ -230,7 +230,7 @@ const ServicesCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Services gagal dimuat"
             description={String(error)}
             action={

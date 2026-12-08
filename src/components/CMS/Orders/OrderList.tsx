@@ -71,7 +71,7 @@ const OrderList: React.FC<OrderListProps> = ({
           <CMSTableHeaderCell>Status</CMSTableHeaderCell>
           <CMSTableHeaderCell />
         </CMSTableHeader>
-        <tbody className="divide-y divide-ink/[0.04]">
+        <tbody className="divide-y divide-ink/[0.03]">
           {paginatedOrders.map((order) => (
             <CMSTableRow key={order.id}>
               <CMSTableCell>
@@ -98,7 +98,7 @@ const OrderList: React.FC<OrderListProps> = ({
                   </div>
                   {order.payment_proof_url && (
                     <div
-                      className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700"
+                      className="flex items-center gap-1 rounded-[6px] bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700"
                       title="Bukti Bayar Tersedia"
                     >
                       <ImageIcon size={8} /> BUKTI
@@ -159,7 +159,7 @@ const OrderList: React.FC<OrderListProps> = ({
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex-shrink-0 mt-4 rounded-[14px]">
+        <div className="flex-shrink-0 mt-4 rounded-[8px]">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs font-medium text-ink/70 text-center sm:text-left">
               Menampilkan{" "}
@@ -180,7 +180,7 @@ const OrderList: React.FC<OrderListProps> = ({
               <button
                 onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                 disabled={currentPage === 1}
-                className="p-1.5 rounded-[10px] border border-ink/10 text-ink/45 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50 disabled:opacity-50 disabled:hover:text-ink/45 disabled:hover:border-ink/10 disabled:hover:bg-transparent transition-all cursor-pointer"
+                className="p-1.5 rounded-[6px] border border-ink/[0.07] text-ink/45 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50 disabled:opacity-50 disabled:hover:text-ink/45 disabled:hover:border-ink/10 disabled:hover:bg-transparent transition-all cursor-pointer"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -196,7 +196,7 @@ const OrderList: React.FC<OrderListProps> = ({
                         <button
                           onClick={() => setCurrentPage(p)}
                           aria-current={currentPage === p ? "page" : undefined}
-                          className={`h-[30px] min-w-[30px] rounded-full border text-xs font-semibold transition-colors duration-200 ${
+                          className={`h-[30px] min-w-[30px] rounded-[8px] border text-xs font-semibold transition-colors duration-200 ${
                             currentPage === p
                               ? "border-ink bg-ink text-paper"
                               : "border-transparent text-muted hover:border-ink/15 hover:bg-white hover:text-ink"
@@ -212,7 +212,7 @@ const OrderList: React.FC<OrderListProps> = ({
               <button
                 onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
                 disabled={currentPage === totalPages}
-                className="p-1.5 rounded-[10px] border border-ink/10 text-ink/45 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50 disabled:opacity-50 disabled:hover:text-ink/45 disabled:hover:border-ink/10 disabled:hover:bg-transparent transition-all cursor-pointer"
+                className="p-1.5 rounded-[6px] border border-ink/[0.07] text-ink/45 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50 disabled:opacity-50 disabled:hover:text-ink/45 disabled:hover:border-ink/10 disabled:hover:bg-transparent transition-all cursor-pointer"
               >
                 <ChevronRight size={16} />
               </button>

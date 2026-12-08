@@ -350,7 +350,7 @@ export const RequestRevisionModal: React.FC<{
           {quotaLabel && <> — revisi {quotaLabel}</>}.
         </p>
         {extra && (
-          <p className="rounded-[12px] border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+          <p className="rounded-[8px] border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
             Melebihi jatah revisi paket. Revisi ini akan ditandai sebagai revisi ekstra.
           </p>
         )}

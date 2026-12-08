@@ -22,7 +22,7 @@ const CMSCard: React.FC<CMSCardProps> = ({
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.98 }}
       onClick={onClick}
-      className={`relative overflow-hidden rounded-[16px] border border-ink/10 bg-white transition-colors duration-200 ${
+      className={`relative overflow-hidden rounded-[10px] border border-ink/[0.07] bg-white transition-colors duration-200 ${
         onClick ? "cursor-pointer group" : ""
       } ${hoverEffect && onClick ? "hover:border-ink/25" : ""} ${className}`}
       {...props}

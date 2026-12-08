@@ -28,10 +28,10 @@ const CMSAlertBanner: React.FC<CMSAlertBannerProps> = ({
         >
           <div
             role="status"
-            className="mt-4 flex items-center justify-between gap-4 rounded-[14px] border border-ink/10 bg-white py-2.5 pl-4 pr-2.5"
+            className="mt-4 flex items-center justify-between gap-4 rounded-[8px] border border-ink/[0.07] bg-white py-2.5 pl-4 pr-2.5"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-spark" aria-hidden />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-spark" aria-hidden />
               <p className="truncate text-sm text-ink">
                 <span className="font-semibold">Belum disimpan.</span>{" "}
                 <span className="text-muted">{message}</span>

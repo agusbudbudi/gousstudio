@@ -149,7 +149,7 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
             e.preventDefault();
             handleFile(e.dataTransfer.files?.[0]);
           }}
-          className="w-full rounded-[14px] border border-dashed border-ink/20 bg-paper hover:bg-ink/5 transition-colors cursor-pointer px-4 py-6 flex flex-col items-center justify-center gap-1.5 text-center"
+          className="w-full rounded-[8px] border border-dashed border-ink/[0.13] bg-paper hover:bg-ink/5 transition-colors cursor-pointer px-4 py-6 flex flex-col items-center justify-center gap-1.5 text-center"
         >
           {file ? (
             <>
@@ -187,7 +187,7 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
         )}
 
         {fileError && (
-          <div className="flex items-start gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-600">
+          <div className="flex items-start gap-2 rounded-[6px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-600">
             <AlertCircle size={14} className="shrink-0 mt-0.5" />
             <span>{fileError}</span>
           </div>
@@ -196,7 +196,7 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
         {result?.fileErrors.map((msg) => (
           <div
             key={msg}
-            className="flex items-start gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-600"
+            className="flex items-start gap-2 rounded-[6px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-600"
           >
             <AlertCircle size={14} className="shrink-0 mt-0.5" />
             <span>{msg}</span>
@@ -206,7 +206,7 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
         {result?.fileWarnings.map((msg) => (
           <div
             key={msg}
-            className="flex items-start gap-2 rounded-[10px] border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700"
+            className="flex items-start gap-2 rounded-[6px] border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700"
           >
             <AlertTriangle size={14} className="shrink-0 mt-0.5" />
             <span>{msg}</span>
@@ -218,17 +218,17 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold">
               <span className="text-muted">{rows.length} baris</span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-emerald-50 text-emerald-600">
                 <CheckCircle2 size={12} /> {validRows.length} valid
               </span>
               {errorCount > 0 && (
-                <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">
+                <span className="flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-rose-50 text-rose-600">
                   <X size={12} /> {errorCount} error (tidak di-import)
                 </span>
               )}
             </div>
 
-            <div className="max-h-[50vh] overflow-auto rounded-[14px] border border-ink/10 custom-scrollbar">
+            <div className="max-h-[50vh] overflow-auto rounded-[8px] border border-ink/[0.07] custom-scrollbar">
               <table className="w-full text-xs">
                 <thead className="bg-paper sticky top-0 z-10">
                   <tr className="text-left text-muted">
@@ -247,16 +247,16 @@ const PortfolioImportModal: React.FC<PortfolioImportModalProps> = ({
                     return (
                       <tr
                         key={row.rowNumber}
-                        className={`border-t border-ink/[0.06] align-top ${hasError ? "bg-rose-50/50" : ""}`}
+                        className={`border-t border-ink/[0.045] align-top ${hasError ? "bg-rose-50/50" : ""}`}
                       >
                         <td className="px-3 py-2 text-ink/45">{row.rowNumber}</td>
                         <td className="px-3 py-2">
                           {hasError ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-rose-100 text-rose-600 font-semibold">
                               <AlertCircle size={11} /> Error
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-600 font-bold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-emerald-100 text-emerald-600 font-bold">
                               <CheckCircle2 size={11} /> Valid
                             </span>
                           )}

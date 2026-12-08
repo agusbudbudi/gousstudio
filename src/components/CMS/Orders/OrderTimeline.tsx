@@ -69,13 +69,13 @@ const OrderTimeline: React.FC<OrderTimelineProps> = ({
       <div className="mb-10 last:mb-0">
         <div className="flex items-center gap-3 mb-6">
           <div
-            className={`flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white ${colorClass}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-[8px] border border-ink/[0.07] bg-white ${colorClass}`}
           >
             {React.createElement(icon, { size: 16 })}
           </div>
           <h3 className="flex items-center gap-2.5">
             <span className="gs-label text-ink">{title}</span>
-            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink px-1.5 text-[10px] font-semibold text-paper">
+            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-[6px] bg-ink px-1.5 text-[10px] font-semibold text-paper">
               {items.length}
             </span>
           </h3>
@@ -87,7 +87,7 @@ const OrderTimeline: React.FC<OrderTimelineProps> = ({
             <CMSCard
               key={order.id}
               onClick={() => onSelectOrder(order.order_number)}
-              className="p-5 hover:!border-ink/25"
+              className="p-5 hover:!border-ink/15"
               hoverEffect={false}
             >
               <div className="flex items-start justify-between mb-4">
@@ -115,7 +115,7 @@ const OrderTimeline: React.FC<OrderTimelineProps> = ({
               )}
 
               <div className="space-y-3">
-                <div className="flex items-center gap-2.5 rounded-[10px] border border-ink/[0.06] bg-paper p-2 text-xs font-medium text-muted">
+                <div className="flex items-center gap-2.5 rounded-[6px] border border-ink/[0.045] bg-paper p-2 text-xs font-medium text-muted">
                   <Package size={14} className="text-ink/[0.36]" />
                   <span className="truncate">{order.selected_package}</span>
                 </div>
@@ -131,7 +131,7 @@ const OrderTimeline: React.FC<OrderTimelineProps> = ({
                         })
                       : "-"}
                   </div>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 bg-white text-ink/50 transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-ink/[0.07] bg-white text-ink/50 transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
                     <ChevronRight size={14} className="transition-transform duration-200 group-hover:translate-x-px" />
                   </div>
                 </div>

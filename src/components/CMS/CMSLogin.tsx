@@ -65,7 +65,7 @@ const CMSLogin: React.FC<CMSLoginProps> = ({ onSuccess }) => {
           <Eyebrow className="text-paper/60">
             Studio Desk
           </Eyebrow>
-          <h2 className="gs-display mt-6 font-extrabold text-[clamp(2.75rem,4.6vw,4.5rem)]">
+          <h2 className="gs-display mt-6 font-bold text-[clamp(2.75rem,4.6vw,4.5rem)]">
             Semua karya,
             <br />
             satu <span className="text-violet-400">meja</span>.
@@ -93,7 +93,7 @@ const CMSLogin: React.FC<CMSLoginProps> = ({ onSuccess }) => {
         <div className="flex flex-1 items-center justify-center py-12">
           <motion.div {...enter(0.12)} className="w-full max-w-[400px]">
             <Eyebrow className="text-muted">CMS Login</Eyebrow>
-            <h1 className="gs-display mt-5 font-extrabold text-ink text-[clamp(2.5rem,6vw,3.5rem)]">
+            <h1 className="gs-display mt-5 font-bold text-ink text-[clamp(2.5rem,6vw,3.5rem)]">
               Masuk.
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
@@ -119,10 +119,10 @@ const CMSLogin: React.FC<CMSLoginProps> = ({ onSuccess }) => {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? "cms-password-error" : undefined}
                     autoFocus
-                    className={`h-14 w-full rounded-[14px] border bg-white pl-5 pr-14 text-base text-ink placeholder:text-ink/25 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-4 ${
+                    className={`h-14 w-full rounded-[8px] border bg-white pl-5 pr-14 text-base text-ink placeholder:text-ink/25 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-4 ${
                       error
                         ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10"
-                        : "border-ink/15 hover:border-ink/30 focus:border-violet-600 focus:ring-violet-600/15"
+                        : "border-ink/10 hover:border-ink/30 focus:border-violet-600 focus:ring-violet-600/15"
                     }`}
                   />
                   <button
@@ -130,7 +130,7 @@ const CMSLogin: React.FC<CMSLoginProps> = ({ onSuccess }) => {
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                     aria-pressed={showPassword}
-                    className="absolute inset-y-0 right-2 my-auto flex h-10 w-10 items-center justify-center rounded-full text-ink/40 transition-colors hover:bg-ink/[0.04] hover:text-ink"
+                    className="absolute inset-y-0 right-2 my-auto flex h-10 w-10 items-center justify-center rounded-[8px] text-ink/40 transition-colors hover:bg-ink/[0.04] hover:text-ink"
                   >
                     {showPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                   </button>

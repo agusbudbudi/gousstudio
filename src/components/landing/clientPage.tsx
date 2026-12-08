@@ -204,7 +204,7 @@ export const StatePanel: React.FC<{
     <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full border ${STATE_TONES[tone]}`}>
       <Icon size={24} aria-hidden />
     </span>
-    <h1 className="gs-display mt-6 text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold text-ink">{title}</h1>
+    <h1 className="gs-display mt-6 text-[clamp(1.75rem,4vw,2.25rem)] font-bold text-ink">{title}</h1>
     {children && <div className="mx-auto mt-3 max-w-[40ch] text-[15px] leading-relaxed text-muted">{children}</div>}
     {actions && <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">{actions}</div>}
   </Panel>
@@ -224,14 +224,14 @@ export const EditorialState: React.FC<{
 }> = ({ code, eyebrow, title, children, action = { to: "/", label: "Kembali ke Beranda" } }) => (
   // No extra top padding: ClientPage already applies the inner-page header spacing (DESIGN.md §2.4)
   <section aria-labelledby="editorial-state-title" className="pb-6 md:pb-12">
-    <p aria-hidden className="gs-display select-none text-[clamp(6rem,22vw,15rem)] font-extrabold text-ink/[0.08]">
+    <p aria-hidden className="gs-display select-none text-[clamp(6rem,22vw,15rem)] font-bold text-ink/[0.08]">
       {code}
       <span className="text-violet-600">.</span>
     </p>
     <Eyebrow className="mt-8 text-muted">{eyebrow}</Eyebrow>
     <h1
       id="editorial-state-title"
-      className="gs-display mt-5 max-w-[16ch] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold text-ink"
+      className="gs-display mt-5 max-w-[16ch] text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-ink"
     >
       {title}
     </h1>

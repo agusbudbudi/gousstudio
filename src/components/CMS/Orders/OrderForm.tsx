@@ -404,8 +404,8 @@ const OrderForm: React.FC<OrderFormProps> = ({
           {/* Left Column */}
           <div className="lg:col-span-8 space-y-4">
             {/* Brief & Notes */}
-            <div className="bg-white border border-ink/10 rounded-[20px]">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between rounded-t-[15px]">
+            <div className="bg-white border border-ink/[0.07] rounded-[12px]">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between rounded-t-[9px]">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <FileText size={12} className="text-ink/45" /> Brief &
                   Catatan Project
@@ -436,17 +436,17 @@ const OrderForm: React.FC<OrderFormProps> = ({
                       {[...(order.revision_notes ?? [])].reverse().map((note, i) => (
                         <li
                           key={`${note.round}-${note.created_at}`}
-                          className={`rounded-[14px] border p-3.5 ${
+                          className={`rounded-[8px] border p-3.5 ${
                             i === 0 && order.status === "REVISION"
                               ? "border-rose-200 bg-rose-50/60"
-                              : "border-ink/10 bg-paper/50"
+                              : "border-ink/[0.07] bg-paper/50"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                               Revisi ke-{note.round}
                               {note.extra && (
-                                <span className="rounded-full border border-amber-200 bg-amber-50 px-1.5 py-px text-[10px] font-semibold text-amber-800">
+                                <span className="rounded-[6px] border border-amber-200 bg-amber-50 px-1.5 py-px text-[10px] font-semibold text-amber-800">
                                   Ekstra
                                 </span>
                               )}
@@ -489,7 +489,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                     </ol>
                   </div>
                 )}
-                <div className="pt-4 border-t border-ink/[0.04]">
+                <div className="pt-4 border-t border-ink/[0.03]">
                   <Controller
                     name="internal_notes"
                     control={control}
@@ -508,8 +508,8 @@ const OrderForm: React.FC<OrderFormProps> = ({
             </div>
 
             {/* Paket & Layanan */}
-            <div className="bg-white border border-ink/10 rounded-[20px]">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between rounded-t-[15px]">
+            <div className="bg-white border border-ink/[0.07] rounded-[12px]">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between rounded-t-[9px]">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <Package size={12} className="text-ink/45" /> Detail Paket
                   & Layanan
@@ -564,7 +564,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                                 value: p.servicename,
                                 description: p.service?.title ?? "Lainnya",
                                 rightElement: (
-                                  <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 whitespace-nowrap mt-0.5">
+                                  <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-[6px] border border-emerald-100 whitespace-nowrap mt-0.5">
                                     Rp{" "}
                                     {Number(p.finalprice).toLocaleString(
                                       "id-ID",
@@ -754,10 +754,10 @@ const OrderForm: React.FC<OrderFormProps> = ({
 
                 {/* Package Summary Card */}
                 {selectedPricelist && (
-                  <div className="bg-violet-50/30 border border-violet-100 rounded-[14px] p-4 space-y-4">
+                  <div className="bg-violet-50/30 border border-violet-100 rounded-[8px] p-4 space-y-4">
                     <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                       <div className="flex items-start gap-3">
-                        <div className="w-8 h-8 bg-violet-600 rounded-full flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 bg-violet-600 rounded-[8px] flex items-center justify-center shrink-0">
                           <CheckCircle2 size={16} className="!text-white" />
                         </div>
                         <div>
@@ -782,13 +782,13 @@ const OrderForm: React.FC<OrderFormProps> = ({
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2 shrink-0">
-                        <div className="px-3 py-1.5 bg-white border border-ink/[0.06] rounded-[10px] flex items-center gap-1.5">
+                        <div className="px-3 py-1.5 bg-white border border-ink/[0.045] rounded-[6px] flex items-center gap-1.5">
                           <Clock size={12} className="text-ink/45" />
                           <span className="text-[11px] font-bold text-ink">
                             {selectedPricelist.duration} hari
                           </span>
                         </div>
-                        <div className="px-3 py-1.5 bg-white border border-ink/[0.06] rounded-[10px] flex items-center gap-1.5">
+                        <div className="px-3 py-1.5 bg-white border border-ink/[0.045] rounded-[6px] flex items-center gap-1.5">
                           {selectedPricelist.isrevisionunlimited ? (
                             <InfinityIcon
                               size={12}
@@ -837,8 +837,8 @@ const OrderForm: React.FC<OrderFormProps> = ({
           {/* Right Column */}
           <div className="lg:col-span-4 space-y-4">
             {/* Status & Deadline */}
-            <div className="bg-white border border-ink/10 rounded-[20px]">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between rounded-t-[15px]">
+            <div className="bg-white border border-ink/[0.07] rounded-[12px]">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between rounded-t-[9px]">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <Clock size={12} className="text-ink/45" /> Status &
                   Deadline
@@ -988,7 +988,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                 {order.review_url &&
                   ["REVIEWED", "REVISION", "DONE"].includes(order.status) && (
                   <div className="pt-2.5">
-                    <div className="flex flex-col gap-1.5 p-3 bg-paper rounded-[10px]">
+                    <div className="flex flex-col gap-1.5 p-3 bg-paper rounded-[6px]">
                       <div className="flex items-center justify-between gap-2">
                         <label className="text-sm font-medium text-ink/70 flex items-center gap-1.5">
                           <Eye size={14} className="text-muted" /> Draft
@@ -998,7 +998,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                           <button
                             type="button"
                             onClick={() => setIsReviewModalOpen(true)}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-50"
+                            className="inline-flex items-center gap-1 rounded-[8px] px-2 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-50"
                           >
                             <Pencil size={12} />
                             Edit
@@ -1019,7 +1019,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                 )}
                 {order.status === "DONE" && (
                   <div className="pt-2.5">
-                    <div className="flex flex-col gap-1.5 p-3 bg-paper rounded-[10px]">
+                    <div className="flex flex-col gap-1.5 p-3 bg-paper rounded-[6px]">
                       <div className="flex items-center justify-between gap-2">
                         <label className="text-sm font-medium text-ink/70 flex items-center gap-1.5">
                           <FileText size={14} className="text-muted" />{" "}
@@ -1028,7 +1028,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                         <button
                           type="button"
                           onClick={() => setCompleteMode("edit")}
-                          className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-50"
+                          className="inline-flex items-center gap-1 rounded-[8px] px-2 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-50"
                         >
                           <Pencil size={12} />
                           {order.deliverables_url ? "Edit" : "Tambah"}
@@ -1056,8 +1056,8 @@ const OrderForm: React.FC<OrderFormProps> = ({
             </div>
 
             {/* Pelanggan */}
-            <div className="bg-white border border-ink/10 rounded-[20px]">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between">
+            <div className="bg-white border border-ink/[0.07] rounded-[12px]">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <User size={12} className="text-ink/45" /> Pelanggan
                 </h3>
@@ -1104,7 +1104,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                             description: c.company || undefined,
                             rightElement:
                               c.client_no !== undefined ? (
-                                <span className="text-[10px] font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-100">
+                                <span className="text-[10px] font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded-[6px] border border-violet-100">
                                   {formatClientId(c.client_no)}
                                 </span>
                               ) : undefined,
@@ -1180,7 +1180,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                 <button
                   type="button"
                   onClick={handleSendWhatsApp}
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 !text-white py-3 rounded-full font-bold text-sm transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                  className="w-full bg-emerald-500 hover:bg-emerald-600 !text-white py-3 rounded-[8px] font-bold text-sm transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
                 >
                   <MessageCircle size={16} className="!text-white" /> Update via
                   WhatsApp
@@ -1190,8 +1190,8 @@ const OrderForm: React.FC<OrderFormProps> = ({
 
             {/* Voucher Section */}
             {(formValues.status === "DRAFT" || !!formValues.referral_id) && (
-              <div className="bg-white border border-ink/10 rounded-[20px] overflow-hidden">
-              <div className="px-6 py-4 border-b border-ink/[0.06] bg-paper/50 flex items-center justify-between">
+              <div className="bg-white border border-ink/[0.07] rounded-[12px] overflow-hidden">
+              <div className="px-6 py-4 border-b border-ink/[0.045] bg-paper/50 flex items-center justify-between">
                 <h3 className="gs-label text-ink flex items-center gap-2">
                   <Tag size={12} className="text-ink/45" /> Voucher &
                   Referral
@@ -1242,14 +1242,14 @@ const OrderForm: React.FC<OrderFormProps> = ({
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="relative bg-emerald-50/40 border border-emerald-300 rounded-[14px] overflow-hidden transition-all"
+                    className="relative bg-emerald-50/40 border border-emerald-300 rounded-[8px] overflow-hidden transition-all"
                   >
                     {/* Remove Voucher Button - Only visible in DRAFT or before application logic */}
                     {formValues.status === "DRAFT" && (
                       <button
                         type="button"
                         onClick={handleRemoveVoucher}
-                        className="absolute top-2 right-2 p-1 text-emerald-400 hover:text-rose-500 hover:bg-rose-50 rounded-full transition-all cursor-pointer z-10"
+                        className="absolute top-2 right-2 p-1 text-emerald-400 hover:text-rose-500 hover:bg-rose-50 rounded-[8px] transition-all cursor-pointer z-10"
                         aria-label="Remove Voucher" title="Remove Voucher"
                       >
                         <X size={14} />
@@ -1259,7 +1259,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                     <div className="p-4 space-y-3">
                       {/* Top Section: Code & Discount Vertical Stack */}
                       <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 bg-white border border-emerald-100 rounded-[14px] flex items-center justify-center text-emerald-500 shrink-0">
+                        <div className="w-9 h-9 bg-white border border-emerald-100 rounded-[8px] flex items-center justify-center text-emerald-500 shrink-0">
                           <Tag size={18} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -1279,7 +1279,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
                       <div className="flex items-center justify-between">
                         <div className="space-y-2">
                           <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 bg-white border border-emerald-100 rounded-full flex items-center justify-center text-emerald-400">
+                            <div className="w-5 h-5 bg-white border border-emerald-100 rounded-[6px] flex items-center justify-center text-emerald-400">
                               <User size={10} />
                             </div>
                             <p className="text-[11px] font-medium text-muted">
@@ -1292,7 +1292,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
 
                           <div className="pl-7">
                             <div className="flex items-baseline gap-1 leading-none">
-                              <span className="gs-display text-lg font-extrabold text-emerald-700">
+                              <span className="gs-display text-lg font-bold text-emerald-700">
                                 {voucherData?.discount_type === "fixed" ||
                                 order.discount_type === "fixed"
                                   ? "Rp "
@@ -1312,12 +1312,12 @@ const OrderForm: React.FC<OrderFormProps> = ({
                         </div>
 
                         {formValues.referral_id ? (
-                          <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-500 !text-white rounded-full gs-label text-[10px]">
+                          <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-500 !text-white rounded-[6px] gs-label text-[10px]">
                             <Check size={10} strokeWidth={4} />
                             Applied
                           </div>
                         ) : (
-                          <div className="px-2 py-0.5 bg-emerald-100 text-emerald-600 rounded-full gs-label text-[10px]">
+                          <div className="px-2 py-0.5 bg-emerald-100 text-emerald-600 rounded-[6px] gs-label text-[10px]">
                             Verified
                           </div>
                         )}
@@ -1352,18 +1352,18 @@ const OrderForm: React.FC<OrderFormProps> = ({
             {/* Pembayaran & Tagihan */}
             {order.id !== "NEW" && (
               <div
-                className={`border rounded-[20px] ${
+                className={`border rounded-[12px] ${
                   ["DRAFT", "WAITING FOR PAYMENT"].includes(order.status || "")
-                    ? "bg-white border-ink/10"
+                    ? "bg-white border-ink/[0.07]"
                     : "bg-emerald-50/50 border-emerald-200"
                 }`}
               >
                 <div
-                  className={`px-6 py-4 border-b flex items-center justify-between rounded-t-[15px] ${
+                  className={`px-6 py-4 border-b flex items-center justify-between rounded-t-[9px] ${
                     ["DRAFT", "WAITING FOR PAYMENT"].includes(
                       order.status || "",
                     )
-                      ? "border-ink/[0.06] bg-paper/50"
+                      ? "border-ink/[0.045] bg-paper/50"
                       : "border-emerald-100/50 bg-emerald-500/5"
                   }`}
                 >
@@ -1476,11 +1476,11 @@ const OrderForm: React.FC<OrderFormProps> = ({
                   <button
                     type="button"
                     onClick={handleDownloadInvoice}
-                    className={`w-full py-3 font-bold text-sm rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    className={`w-full py-3 font-bold text-sm rounded-[8px] flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       ["DRAFT", "WAITING FOR PAYMENT"].includes(
                         order.status || "",
                       )
-                        ? "bg-ink/5 border border-ink/10 hover:bg-ink/10 hover:border-ink/20 text-ink"
+                        ? "bg-ink/5 border border-ink/[0.07] hover:bg-ink/10 hover:border-ink/20 text-ink"
                         : "bg-white border border-emerald-400 text-emerald-600 hover:bg-emerald-50"
                     }`}
                   >
@@ -1497,13 +1497,13 @@ const OrderForm: React.FC<OrderFormProps> = ({
 
             {/* Manual Payment Verification & Proof */}
             {order.payment_proof_url && (
-              <div className="bg-white border border-ink/10 rounded-[20px] p-5 space-y-4">
+              <div className="bg-white border border-ink/[0.07] rounded-[12px] p-5 space-y-4">
                 <h3 className="gs-label text-muted flex items-center gap-2">
                   <ImageIcon size={12} className="text-emerald-500" />
                   Bukti Pembayaran
                 </h3>
                 <div
-                  className="relative group rounded-[14px] overflow-hidden border border-ink/[0.06] bg-paper aspect-video cursor-zoom-in group"
+                  className="relative group rounded-[8px] overflow-hidden border border-ink/[0.045] bg-paper aspect-video cursor-zoom-in group"
                   onClick={() => {
                     if (order.payment_proof_url) {
                       window.open(order.payment_proof_url, "_blank");
@@ -1529,7 +1529,7 @@ const OrderForm: React.FC<OrderFormProps> = ({
       </div>
 
       {/* Footer Controls */}
-      <div className="absolute bottom-0 left-0 right-0 p-3 bg-paper/85 backdrop-blur-md border-t border-ink/10 flex justify-end gap-3 z-30 px-6 md:px-8">
+      <div className="absolute bottom-0 left-0 right-0 p-3 bg-paper/85 backdrop-blur-md border-t border-ink/[0.07] flex justify-end gap-3 z-30 px-6 md:px-8">
         {order.id !== "NEW" && !["DONE", "CANCELLED"].includes(order.status) && (
           <CMSButton
             type="button"

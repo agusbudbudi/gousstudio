@@ -19,15 +19,15 @@ const CMSTableSkeleton: React.FC<CMSTableSkeletonProps> = ({
   <div
     role="status"
     aria-label={label}
-    className="overflow-hidden rounded-[16px] border border-ink/10 bg-white"
+    className="overflow-hidden rounded-[10px] border border-ink/[0.07] bg-white"
   >
-    <div className="flex gap-6 border-b border-ink/10 bg-paper px-6 py-3.5">
+    <div className="flex gap-6 border-b border-ink/[0.07] bg-paper px-6 py-3.5">
       {Array.from({ length: columns }, (_, c) => (
         <CMSSkeleton key={c} className="h-2.5 flex-1 max-w-[96px]" />
       ))}
     </div>
     {Array.from({ length: rows }, (_, r) => (
-      <div key={r} className="flex items-center gap-6 border-b border-ink/[0.06] px-6 py-4 last:border-0">
+      <div key={r} className="flex items-center gap-6 border-b border-ink/[0.045] px-6 py-4 last:border-0">
         {Array.from({ length: columns }, (_, c) => (
           <div key={c} className="flex-1 space-y-2">
             <CMSSkeleton className={`h-3 ${CELL_WIDTHS[(r + c) % CELL_WIDTHS.length]}`} />

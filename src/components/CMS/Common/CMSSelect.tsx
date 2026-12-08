@@ -278,7 +278,7 @@ const CMSSelect = forwardRef<HTMLSelectElement, CMSSelectProps>(
             onKeyDown={handleKeyDown}
             onClick={() => !disabled && setOpen((o) => !o)}
             className={`
-              w-full bg-white border rounded-[14px] text-sm font-semibold text-left
+              w-full bg-white border rounded-[8px] text-sm font-semibold text-left
               focus:outline-none focus:ring-4 focus:ring-violet-600/15 focus:border-violet-600
               transition-[border-color,box-shadow] duration-200 cursor-pointer
               flex items-center justify-between gap-2 py-2
@@ -286,7 +286,7 @@ const CMSSelect = forwardRef<HTMLSelectElement, CMSSelectProps>(
               ${
                 error
                   ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/10"
-                  : "border-ink/15 hover:border-ink/30"
+                  : "border-ink/10 hover:border-ink/30"
               }
               ${disabled ? "opacity-50 !cursor-not-allowed bg-ink/5" : ""}
               ${className}
@@ -318,7 +318,7 @@ const CMSSelect = forwardRef<HTMLSelectElement, CMSSelectProps>(
               aria-label={label}
               onKeyDown={handleKeyDown}
               className="absolute left-0 right-0 top-1 max-h-[220px] overflow-y-auto
-                         custom-scrollbar rounded-[14px] border border-ink/10 bg-white py-1.5
+                         custom-scrollbar rounded-[8px] border border-ink/[0.07] bg-white py-1.5
                          shadow-[0_16px_40px_-12px_rgb(11_10_18/0.22)] cms-pop-in"
             >
               {options.length === 0 && (
@@ -342,7 +342,7 @@ const CMSSelect = forwardRef<HTMLSelectElement, CMSSelectProps>(
                     onMouseEnter={() => !opt.disabled && setActiveIdx(i)}
                     className={`
                       mx-1.5 flex cursor-pointer items-center justify-between gap-3
-                      rounded-[10px] px-3 py-2.5 transition-colors duration-100
+                      rounded-[6px] px-3 py-2.5 transition-colors duration-100
                       ${isActive && !opt.disabled ? "bg-violet-50" : ""}
                       ${opt.disabled ? "opacity-40 cursor-not-allowed" : ""}
                     `}

@@ -194,7 +194,7 @@ const ServicesModal: React.FC<ServicesModalProps> = ({
             {included.map((feat: string, i: number) => (
               <div
                 key={i}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 bg-paper/50 border border-ink/[0.06] rounded-[10px] group hover:border-violet-200 transition-all"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 bg-paper/50 border border-ink/[0.045] rounded-[6px] group hover:border-violet-200 transition-all"
               >
                 <span className="text-sm font-medium text-ink flex-1">
                   {feat}

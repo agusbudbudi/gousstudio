@@ -71,7 +71,7 @@ const LandingFooter: React.FC = () => (
 
       <p
         aria-hidden
-        className="gs-display mt-16 select-none whitespace-nowrap text-center text-[clamp(4rem,17vw,15rem)] font-extrabold leading-[0.8] text-paper/[0.06]"
+        className="gs-display mt-16 select-none whitespace-nowrap text-center text-[clamp(4rem,17vw,15rem)] font-bold leading-[0.8] text-paper/[0.06]"
       >
         GousStudio
       </p>

@@ -6,7 +6,7 @@ interface CMSTableProps {
 }
 
 export const CMSTableContainer: React.FC<CMSTableProps> = ({ children, className = "" }) => (
-  <div className={`bg-white border border-ink/10 rounded-[16px] overflow-x-auto custom-scrollbar ${className}`}>
+  <div className={`bg-white border border-ink/[0.07] rounded-[10px] overflow-x-auto custom-scrollbar ${className}`}>
     <table className="w-full text-sm min-w-[800px]">
       {children}
     </table>
@@ -15,7 +15,7 @@ export const CMSTableContainer: React.FC<CMSTableProps> = ({ children, className
 
 export const CMSTableHeader: React.FC<CMSTableProps> = ({ children, className = "" }) => (
   <thead className="sticky top-0 z-20">
-    <tr className={`border-b border-ink/10 bg-paper ${className}`}>
+    <tr className={`border-b border-ink/[0.07] bg-paper ${className}`}>
       {children}
     </tr>
   </thead>

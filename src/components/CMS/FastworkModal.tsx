@@ -140,7 +140,7 @@ const FastworkModal: React.FC<FastworkModalProps> = ({
             error={errors.image?.message}
           />
           {watchImage && (
-            <div className="mt-3 w-full h-32 rounded-[14px] overflow-hidden border border-ink/[0.06] bg-paper/50">
+            <div className="mt-3 w-full h-32 rounded-[8px] overflow-hidden border border-ink/[0.045] bg-paper/50">
               <img
                 src={watchImage}
                 alt="preview"
@@ -176,11 +176,11 @@ const FastworkModal: React.FC<FastworkModalProps> = ({
 
         {/* Toggles */}
         <div className="grid grid-cols-2 gap-4">
-          <label className="flex items-center gap-3 px-4 py-3 bg-paper border border-ink/10 rounded-[10px] cursor-pointer hover:border-violet-400 transition-all group">
+          <label className="flex items-center gap-3 px-4 py-3 bg-paper border border-ink/[0.07] rounded-[6px] cursor-pointer hover:border-violet-400 transition-all group">
             <input
               type="checkbox"
               {...register("rehire")}
-              className="w-5 h-5 accent-violet-600 rounded-[10px]"
+              className="w-5 h-5 accent-violet-600 rounded-[6px]"
             />
             <div>
               <p className="text-sm font-bold text-ink">Rehire Rate</p>
@@ -189,11 +189,11 @@ const FastworkModal: React.FC<FastworkModalProps> = ({
               </p>
             </div>
           </label>
-          <label className="flex items-center gap-3 px-4 py-3 bg-paper border border-ink/10 rounded-[10px] cursor-pointer hover:border-violet-400 transition-all group">
+          <label className="flex items-center gap-3 px-4 py-3 bg-paper border border-ink/[0.07] rounded-[6px] cursor-pointer hover:border-violet-400 transition-all group">
             <input
               type="checkbox"
               {...register("installment")}
-              className="w-5 h-5 accent-violet-600 rounded-[10px]"
+              className="w-5 h-5 accent-violet-600 rounded-[6px]"
             />
             <div>
               <p className="text-sm font-bold text-ink">Cicilan</p>

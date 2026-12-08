@@ -41,7 +41,7 @@ const TestimonialsSection: React.FC = () => {
           <Reveal className="w-[88%] shrink-0 snap-start md:col-span-7 md:w-auto">
             <figure className="flex h-full flex-col justify-between gap-10 rounded-[24px] border border-violet-200 bg-violet-50 p-7 md:p-12">
               <span aria-hidden className="gs-display text-7xl leading-none text-violet-500">“</span>
-              <blockquote className="gs-display -mt-6 text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
+              <blockquote className="gs-display -mt-6 text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold leading-[1.2] tracking-[-0.02em] text-ink">
                 {featured.testimony}
               </blockquote>
               <Person item={featured} large />

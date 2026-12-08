@@ -78,7 +78,7 @@ const CMSCombobox: React.FC<CMSComboboxProps> = ({
 
       {isOpen && !disabled && (
         <div 
-          className="absolute top-[calc(100%+8px)] z-50 w-full border max-h-[210px] overflow-y-auto custom-scrollbar cms-pop-in overflow-hidden rounded-[14px] bg-white border-ink/10 shadow-[0_16px_32px_-16px_rgb(11_10_18/0.2)]"
+          className="absolute top-[calc(100%+8px)] z-50 w-full border max-h-[210px] overflow-y-auto custom-scrollbar cms-pop-in overflow-hidden rounded-[8px] bg-white border-ink/[0.07] shadow-[0_16px_32px_-16px_rgb(11_10_18/0.2)]"
         >
           {filteredOptions.length === 0 ? (
             <div className="px-5 py-6 text-center">
@@ -92,7 +92,7 @@ const CMSCombobox: React.FC<CMSComboboxProps> = ({
                     onCreateNew(value);
                     setIsOpen(false);
                   }}
-                  className="mt-3 text-xs font-bold text-violet-600 cursor-pointer py-2 px-4 border border-violet-600/30 rounded-[14px] hover:bg-violet-600/10 transition-colors"
+                  className="mt-3 text-xs font-bold text-violet-600 cursor-pointer py-2 px-4 border border-violet-600/30 rounded-[8px] hover:bg-violet-600/10 transition-colors"
                 >
                   {createNewText(value)}
                 </button>
@@ -108,7 +108,7 @@ const CMSCombobox: React.FC<CMSComboboxProps> = ({
                   if (onSelectOption) onSelectOption(opt);
                   setIsOpen(false);
                 }}
-                className="w-full text-left px-5 py-4 transition-all flex items-center justify-between group border-b last:border-0 cursor-pointer border-ink/[0.04] hover:bg-violet-50"
+                className="w-full text-left px-5 py-4 transition-all flex items-center justify-between group border-b last:border-0 cursor-pointer border-ink/[0.03] hover:bg-violet-50"
               >
                 <div>
                   <div className="flex items-center gap-2">

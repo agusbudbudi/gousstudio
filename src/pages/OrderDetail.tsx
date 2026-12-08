@@ -400,7 +400,7 @@ const OrderDetail = () => {
         </Eyebrow>
         <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
-            <h1 className="gs-display break-all text-[clamp(2.25rem,6vw,4rem)] font-extrabold text-ink">
+            <h1 className="gs-display break-all text-[clamp(2.25rem,6vw,4rem)] font-bold text-ink">
               #{order.order_number}
             </h1>
             <p className="mt-3 flex items-center gap-2 text-sm text-muted">
@@ -440,7 +440,7 @@ const OrderDetail = () => {
                   })}
                 </span>
               </div>
-              <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold text-ink">
+              <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">
                 Revisi sedang kami kerjakan.
               </h2>
               <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">
@@ -469,7 +469,7 @@ const OrderDetail = () => {
             <Panel className="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
               <div>
                 <PanelLabel icon={CheckCircle2}>Draft Disetujui</PanelLabel>
-                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold text-ink">
+                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">
                   Terima kasih, draft sudah kamu setujui.
                 </h2>
                 <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-muted">
@@ -498,7 +498,7 @@ const OrderDetail = () => {
                       </span>
                     )}
                   </div>
-                  <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold text-ink">
+                  <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">
                     {revisionCount > 0 ? "Hasil revisi siap kamu review." : "Draft siap kamu review."}
                   </h2>
                   <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-muted">
@@ -551,7 +551,7 @@ const OrderDetail = () => {
                 <p className="gs-label flex items-center gap-2 text-paper/60">
                   <Package size={14} className="text-violet-300" aria-hidden /> File Final
                 </p>
-                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold">File final sudah siap.</h2>
+                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold">File final sudah siap.</h2>
                 <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-paper/60">
                   Seluruh file final sudah kami siapkan. Buka linknya untuk melihat dan mengunduh file.
                 </p>
@@ -572,7 +572,7 @@ const OrderDetail = () => {
             <Panel className="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
               <div>
                 <PanelLabel icon={CreditCard}>Tahap Pembayaran</PanelLabel>
-                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold text-ink">
+                <h2 className="gs-display mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">
                   Selesaikan pembayaran.
                 </h2>
                 <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-muted">
@@ -601,7 +601,7 @@ const OrderDetail = () => {
           <Panel className="flex items-center justify-between gap-4 p-6">
             <div>
               <PanelLabel icon={Clock}>Deadline</PanelLabel>
-              <p className="gs-display mt-3 text-[22px] font-extrabold text-ink">
+              <p className="gs-display mt-3 text-[22px] font-bold text-ink">
                 {order.deadline
                   ? new Date(order.deadline).toLocaleDateString("id-ID", {
                       day: "numeric",
@@ -761,7 +761,7 @@ const OrderDetail = () => {
                   </InfoRow>
                   <div className="flex items-end justify-between gap-4 border-t border-ink/10 pt-4">
                     <dt className="gs-label text-muted">Total</dt>
-                    <dd className="gs-display text-[28px] font-extrabold tabular-nums text-ink">
+                    <dd className="gs-display text-[28px] font-bold tabular-nums text-ink">
                       {Number(packageData.finalprice) === 0 ? "Gratis" : formatIDR(packageData.finalprice)}
                     </dd>
                   </div>
@@ -817,7 +817,7 @@ const OrderDetail = () => {
       {/* Help */}
       <Panel className="mt-10 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
         <div>
-          <h2 className="gs-display text-[22px] font-extrabold text-ink">Ada pertanyaan soal order ini?</h2>
+          <h2 className="gs-display text-[22px] font-bold text-ink">Ada pertanyaan soal order ini?</h2>
           <p className="mt-1 text-sm text-muted">Admin siap membantu setiap hari, 09:00–21:00 WIB.</p>
         </div>
         <a href={waHref} target="_blank" rel="noopener noreferrer" className={`${buttonClass("primary")} w-full sm:w-auto`}>
@@ -866,7 +866,7 @@ const OrderDetail = () => {
         {referralCode ? (
           <div className="text-center">
             <img src="/img/voucher-icon.png" alt="" className="mx-auto h-24 w-24 object-contain" />
-            <p className="gs-display mt-4 text-[26px] font-extrabold text-ink">
+            <p className="gs-display mt-4 text-[26px] font-bold text-ink">
               Terima kasih, {order.full_name.split(" ")[0]}!
             </p>
             <p className="mx-auto mt-2 max-w-[36ch] text-sm leading-relaxed text-muted">
@@ -875,7 +875,7 @@ const OrderDetail = () => {
             </p>
             <div className="mt-6 rounded-[16px] border-2 border-dashed border-violet-200 bg-violet-50 px-6 py-6">
               <p className="gs-label text-[10px] text-violet-700">Kode Voucher</p>
-              <p className="gs-display mt-2 select-all text-[28px] font-extrabold tracking-wide text-ink">{referralCode}</p>
+              <p className="gs-display mt-2 select-all text-[28px] font-bold tracking-wide text-ink">{referralCode}</p>
             </div>
           </div>
         ) : (

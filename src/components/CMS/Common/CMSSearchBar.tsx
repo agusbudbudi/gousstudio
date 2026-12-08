@@ -23,7 +23,7 @@ const CMSSearchBar: React.FC<CMSSearchBarProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={placeholder}
-        className="w-full rounded-full border border-ink/15 bg-white py-2 pl-10 pr-4 text-sm font-medium text-ink placeholder:text-ink/35 transition-[border-color,box-shadow] duration-200 hover:border-ink/30 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-600/15"
+        className="w-full rounded-[8px] border border-ink/10 bg-white py-2 pl-10 pr-4 text-sm font-medium text-ink placeholder:text-ink/35 transition-[border-color,box-shadow] duration-200 hover:border-ink/30 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-600/15"
       />
     </div>
   );

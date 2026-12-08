@@ -57,7 +57,7 @@ const WhyGous: React.FC = () => (
             className={`py-8 pr-4 ${i % 2 === 1 ? "pl-5 md:pl-0" : ""} ${i < 2 ? "border-b border-paper/10 md:border-b-0" : ""} md:pr-6 ${i > 0 ? "md:border-l md:border-paper/10 md:pl-6" : ""}`}
           >
             <dt className="gs-label text-paper/50">{s.label}</dt>
-            <dd className="gs-display mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold tabular-nums">
+            <dd className="gs-display mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-bold tabular-nums">
               <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
             </dd>
           </Reveal>
