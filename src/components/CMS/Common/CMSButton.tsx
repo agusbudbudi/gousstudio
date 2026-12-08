@@ -21,7 +21,7 @@ const CMSButton: React.FC<CMSButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer";
+    "flex items-center justify-center gap-2 rounded-[8px] text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer";
 
   // Text buttons get horizontal padding; icon-only ghost/danger stay square
   const hasLabel = children !== undefined && children !== null && children !== false;
@@ -30,7 +30,7 @@ const CMSButton: React.FC<CMSButtonProps> = ({
     primary:
       "px-4 py-2 bg-violet-600 hover:bg-violet-700 !text-white border border-violet-600 hover:border-violet-700",
     secondary:
-      "px-4 py-2 bg-white border border-ink/15 text-ink hover:border-ink/40 hover:bg-ink/[0.03]",
+      "px-4 py-2 bg-white border border-ink/10 text-ink hover:border-ink/40 hover:bg-ink/[0.03]",
     ghost: `${hasLabel ? "px-4 py-2" : "p-2"} text-ink/45 hover:text-ink hover:bg-ink/[0.05]`,
     danger: `${hasLabel ? "px-4 py-2" : "p-2"} text-ink/35 hover:text-rose-600 hover:bg-rose-50`,
     // Filled red for confirming irreversible actions (e.g. delete)

@@ -58,14 +58,14 @@ const TestimonialList: React.FC<TestimonialListProps> = ({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="group flex items-start gap-4 bg-white border border-ink/10 hover:border-violet-600/30 rounded-[10px] p-4 transition-colors"
+              className="group flex items-start gap-4 bg-white border border-ink/[0.07] hover:border-violet-600/30 rounded-[6px] p-4 transition-colors"
             >
               {/* Reorder Controls */}
-              <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.04] pr-3 pt-1 self-stretch justify-center">
+              <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.03] pr-3 pt-1 self-stretch justify-center">
                 <button
                   disabled={index === 0}
                   onClick={() => onReorder(index, "up")}
-                  className={`p-1.5 rounded-[10px] border transition-all ${
+                  className={`p-1.5 rounded-[6px] border transition-all ${
                     index === 0
                       ? "text-ink/10 border-transparent cursor-not-allowed"
                       : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-110 active:scale-95 cursor-pointer"
@@ -79,7 +79,7 @@ const TestimonialList: React.FC<TestimonialListProps> = ({
                 <button
                   disabled={index === items.length - 1}
                   onClick={() => onReorder(index, "down")}
-                  className={`p-1.5 rounded-[10px] border transition-all ${
+                  className={`p-1.5 rounded-[6px] border transition-all ${
                     index === items.length - 1
                       ? "text-ink/10 border-transparent cursor-not-allowed"
                       : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-110 active:scale-95 cursor-pointer"
@@ -91,7 +91,7 @@ const TestimonialList: React.FC<TestimonialListProps> = ({
 
               {/* Avatar */}
               <div className="shrink-0">
-                <div className="w-12 h-12 rounded-[14px] bg-ink/5 border border-ink/10 overflow-hidden flex items-center justify-center bg-paper">
+                <div className="w-12 h-12 rounded-[8px] bg-ink/5 border border-ink/[0.07] overflow-hidden flex items-center justify-center bg-paper">
                   {item.avatar_url ? (
                     <img
                       src={item.avatar_url}
@@ -128,7 +128,7 @@ const TestimonialList: React.FC<TestimonialListProps> = ({
                       <Eye size={10} /> Published
                     </CMSBadge>
                   ) : (
-                    <CMSBadge className="!bg-ink/5 !text-ink/45 !border-ink/10 !flex !items-center !gap-1 !py-0.5 !px-2 !text-[10px]">
+                    <CMSBadge className="!bg-ink/5 !text-ink/45 !border-ink/[0.07] !flex !items-center !gap-1 !py-0.5 !px-2 !text-[10px]">
                       <EyeOff size={10} /> Hidden
                     </CMSBadge>
                   )}
@@ -146,17 +146,17 @@ const TestimonialList: React.FC<TestimonialListProps> = ({
               </div>
 
               {/* Actions */}
-              <div className="flex flex-col items-center gap-1 pl-3 border-l border-ink/[0.04] self-center">
+              <div className="flex flex-col items-center gap-1 pl-3 border-l border-ink/[0.03] self-center">
                 <button
                   aria-label={item.is_show ? "Sembunyikan" : "Tampilkan"} title={item.is_show ? "Sembunyikan" : "Tampilkan"}
                   onClick={(e) => {
                     e.stopPropagation();
                     onToggleVisibility(item);
                   }}
-                  className={`p-2 rounded-[10px] border transition-all cursor-pointer ${
+                  className={`p-2 rounded-[6px] border transition-all cursor-pointer ${
                     item.is_show
                       ? "text-emerald-500 border-emerald-200 bg-emerald-50 hover:bg-emerald-100"
-                      : "text-ink/45 border-ink/10 bg-paper hover:bg-ink/5 hover:text-ink/70"
+                      : "text-ink/45 border-ink/[0.07] bg-paper hover:bg-ink/5 hover:text-ink/70"
                   }`}
                 >
                   {item.is_show ? <Eye size={16} /> : <EyeOff size={16} />}

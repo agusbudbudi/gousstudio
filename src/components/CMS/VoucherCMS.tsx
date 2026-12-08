@@ -54,7 +54,7 @@ const VoucherCMS: React.FC = () => {
           <button
             onClick={() => refetch()}
             disabled={isRefetching}
-            className="p-2.5 rounded-[10px] border border-ink/10 bg-white text-muted hover:text-violet-700 hover:border-violet-600/50 transition-all cursor-pointer disabled:opacity-50"
+            className="p-2.5 rounded-[6px] border border-ink/[0.07] bg-white text-muted hover:text-violet-700 hover:border-violet-600/50 transition-all cursor-pointer disabled:opacity-50"
             aria-label="Refresh Data" title="Refresh Data"
           >
             <RefreshCcw size={18} className={isRefetching ? "animate-spin" : ""} />
@@ -84,7 +84,7 @@ const VoucherCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Voucher gagal dimuat"
             description={String((error as Error).message)}
             action={

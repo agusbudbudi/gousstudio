@@ -227,7 +227,7 @@ const ClientModal: React.FC<ClientModalProps> = ({
             <div className="relative group">
               {/* Zone: 160px wide, 176:80 ratio → ~73px tall */}
               <div
-                className="w-full rounded-[14px] overflow-hidden border border-dashed border-ink/20 bg-paper relative cursor-pointer flex items-center justify-center"
+                className="w-full rounded-[8px] overflow-hidden border border-dashed border-ink/[0.13] bg-paper relative cursor-pointer flex items-center justify-center"
                 style={{ aspectRatio: "176 / 80" }}
                 onClick={() => fileInputRef.current?.click()}
               >
@@ -261,7 +261,7 @@ const ClientModal: React.FC<ClientModalProps> = ({
                   type="button"
                   onClick={handleRemovePhoto}
                   aria-label="Hapus foto" title="Hapus foto"
-                  className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 !text-white rounded-full flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer z-10"
+                  className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 !text-white rounded-[6px] flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer z-10"
                 >
                   <X size={9} />
                 </button>

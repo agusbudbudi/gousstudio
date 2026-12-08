@@ -75,7 +75,7 @@ const KanbanCard = ({
   return (
     <CMSCard
       onClick={() => onSelect(order.order_number)}
-      className="p-3.5 hover:!border-ink/25"
+      className="p-3.5 hover:!border-ink/15"
       hoverEffect={false}
     >
       <div className="flex items-start justify-between mb-4">
@@ -120,7 +120,7 @@ const KanbanCard = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-ink/[0.04]">
+      <div className="flex items-center justify-between pt-3 border-t border-ink/[0.03]">
         <CMSBadge
           variant="status"
           status="DONE"
@@ -192,12 +192,12 @@ const OrderKanban: React.FC<OrderKanbanProps> = ({
           return (
             <div
               key={status}
-              className="relative flex h-full w-80 flex-col overflow-hidden rounded-[16px] border border-ink/10 bg-paper-200/40"
+              className="relative flex h-full w-80 flex-col overflow-hidden rounded-[10px] border border-ink/[0.07] bg-paper-200/40"
             >
-              <div className="relative z-10 flex items-center justify-between border-b border-ink/10 bg-white px-4 py-3.5">
+              <div className="relative z-10 flex items-center justify-between border-b border-ink/[0.07] bg-white px-4 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <h3 className="gs-label text-[10px] text-ink">{status}</h3>
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink px-1.5 text-[10px] font-semibold text-paper">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-[6px] bg-ink px-1.5 text-[10px] font-semibold text-paper">
                     {columnOrders.length}
                   </span>
                 </div>
@@ -219,7 +219,7 @@ const OrderKanban: React.FC<OrderKanbanProps> = ({
                     </div>
                   </AnimatePresence>
                 ) : (
-                  <div className="flex h-24 items-center justify-center rounded-[12px] border border-dashed border-ink/15">
+                  <div className="flex h-24 items-center justify-center rounded-[8px] border border-dashed border-ink/10">
                     <span className="gs-label text-[10px] text-ink/35">
                       Section Kosong
                     </span>

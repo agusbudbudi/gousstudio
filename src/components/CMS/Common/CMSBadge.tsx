@@ -26,20 +26,20 @@ const CMSBadge: React.FC<CMSBadgeProps> = ({
       case "REVISION":
         return "bg-rose-50 text-rose-500 border-rose-200";
       case "CANCELLED":
-        return "bg-ink/5 text-ink/50 border-ink/15 line-through";
+        return "bg-ink/5 text-ink/50 border-ink/10 line-through";
       default:
-        return "bg-paper text-ink/70 border-ink/10";
+        return "bg-paper text-ink/70 border-ink/[0.07]";
     }
   };
 
   const baseStyles =
-    "text-xs font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap inline-flex items-center justify-center";
+    "text-xs font-semibold px-2.5 py-0.5 rounded-[6px] border whitespace-nowrap inline-flex items-center justify-center";
 
   const variantStyles = {
     status: status
       ? getStatusColor(status)
-      : "bg-paper text-ink/70 border-ink/10",
-    neutral: "bg-paper text-ink/70 border-ink/10",
+      : "bg-paper text-ink/70 border-ink/[0.07]",
+    neutral: "bg-paper text-ink/70 border-ink/[0.07]",
     brand: "bg-violet-50 text-violet-700 border-violet-100",
   };
 

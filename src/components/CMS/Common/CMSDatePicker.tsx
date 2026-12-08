@@ -21,8 +21,8 @@ const CMSDatePicker: React.FC<CMSDatePickerProps> = ({ label, error, id: idProp,
         id={id}
         invalid={Boolean(error)}
         describedBy={error ? `${id}-error` : undefined}
-        className="h-[48px] rounded-[14px] px-4 text-sm font-medium"
-        panelClassName="rounded-[14px]"
+        className="h-[48px] rounded-[8px] px-4 text-sm font-medium"
+        panelClassName="rounded-[8px]"
         {...props}
       />
       {error && (

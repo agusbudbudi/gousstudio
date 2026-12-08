@@ -103,7 +103,7 @@ const HeroSection: React.FC = () => {
                       className={`gs-grain mr-4 flex aspect-[4/5] h-full shrink-0 flex-col md:mr-5 justify-between overflow-hidden rounded-[8px] md:rounded-[12px] p-5 ${t.className}`}
                     >
                       <span className="gs-label opacity-70">{t.label}</span>
-                      <span className="gs-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold">{t.word}</span>
+                      <span className="gs-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold">{t.word}</span>
                     </li>
                   )),
           )}
@@ -128,7 +128,7 @@ const HeroSection: React.FC = () => {
 
         <h1
           id="hero-title"
-          className="gs-display mx-auto mt-7 text-[clamp(2.625rem,6.4vw,6rem)] font-extrabold text-ink md:mt-9"
+          className="gs-display mx-auto mt-7 text-[clamp(2.625rem,6.4vw,6rem)] font-bold text-ink md:mt-9"
         >
           {LINES.map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.06em] md:whitespace-nowrap">

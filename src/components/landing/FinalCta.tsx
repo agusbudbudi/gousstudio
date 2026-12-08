@@ -24,7 +24,7 @@ const FinalCta: React.FC = () => {
       <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
       <Container className="relative">
         <Reveal>
-          <h2 id="cta-title" className="gs-display max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] font-extrabold">
+          <h2 id="cta-title" className="gs-display max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] font-bold">
             Siap bikin brand kamu <span className="text-violet-400">naik level?</span>
           </h2>
         </Reveal>

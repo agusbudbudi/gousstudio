@@ -25,7 +25,7 @@ const AboutSection: React.FC = () => {
             ) : (
               <div className="gs-grain flex h-full flex-col justify-between p-8 text-[#fff]">
                 <span className="gs-label text-violet-200">Founder & Creative Director</span>
-                <span aria-hidden className="gs-display text-[clamp(7rem,18vw,13rem)] font-extrabold leading-none">
+                <span aria-hidden className="gs-display text-[clamp(7rem,18vw,13rem)] font-bold leading-none">
                   AB
                 </span>
                 <span className="text-lg font-semibold">Agus Budiman</span>
@@ -40,7 +40,7 @@ const AboutSection: React.FC = () => {
         <div className="md:col-span-7 md:pl-6">
           <Reveal>
             <Eyebrow index="07" className="text-muted">Tentang</Eyebrow>
-            <h2 id="tentang-title" className="gs-display mt-5 text-[clamp(2.25rem,5.5vw,4.25rem)] font-extrabold text-ink">
+            <h2 id="tentang-title" className="gs-display mt-5 text-[clamp(2.25rem,5.5vw,4.25rem)] font-bold text-ink">
               Studio kecil, <span className="text-violet-600">standar besar.</span>
             </h2>
           </Reveal>

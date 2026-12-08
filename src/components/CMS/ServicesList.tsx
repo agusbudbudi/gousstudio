@@ -68,15 +68,15 @@ const ServicesList: React.FC<ServicesListProps> = ({ items, stats, searchQuery, 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="group flex items-center gap-4 bg-white border border-ink/10 hover:border-violet-600/30 rounded-[10px] p-3 transition-colors"
+              className="group flex items-center gap-4 bg-white border border-ink/[0.07] hover:border-violet-600/30 rounded-[6px] p-3 transition-colors"
             >
               {/* Reorder */}
               {!isSearching && (
-                <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.04] pr-3">
+                <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.03] pr-3">
                   <button
                     disabled={index === 0}
                     onClick={() => onReorder(index, "up")}
-                    className={`p-1.5 rounded-[10px] border transition-all ${index === 0 ? "text-ink/10 border-transparent cursor-not-allowed" : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-105 active:scale-95 cursor-pointer"}`}
+                    className={`p-1.5 rounded-[6px] border transition-all ${index === 0 ? "text-ink/10 border-transparent cursor-not-allowed" : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-105 active:scale-95 cursor-pointer"}`}
                   >
                     <ChevronUp className="w-4 h-4" />
                   </button>
@@ -86,7 +86,7 @@ const ServicesList: React.FC<ServicesListProps> = ({ items, stats, searchQuery, 
                   <button
                     disabled={index === items.length - 1}
                     onClick={() => onReorder(index, "down")}
-                    className={`p-1.5 rounded-[10px] border transition-all ${index === items.length - 1 ? "text-ink/10 border-transparent cursor-not-allowed" : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-105 active:scale-95 cursor-pointer"}`}
+                    className={`p-1.5 rounded-[6px] border transition-all ${index === items.length - 1 ? "text-ink/10 border-transparent cursor-not-allowed" : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-105 active:scale-95 cursor-pointer"}`}
                   >
                     <ChevronDown className="w-4 h-4" />
                   </button>
@@ -117,7 +117,7 @@ const ServicesList: React.FC<ServicesListProps> = ({ items, stats, searchQuery, 
                       </span>
                     </>
                   ) : (
-                    <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                    <span className="rounded-[6px] border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
                       Belum ada paket
                     </span>
                   )
@@ -127,7 +127,7 @@ const ServicesList: React.FC<ServicesListProps> = ({ items, stats, searchQuery, 
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.04]">
+              <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.03]">
                 <CMSButton
                   variant="ghost"
                   onClick={() => onEdit(item, index)}

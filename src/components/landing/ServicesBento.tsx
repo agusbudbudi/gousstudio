@@ -57,7 +57,7 @@ const ServiceTile: React.FC<{
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] [will-change:scale] [backface-visibility:hidden] group-hover:scale-[1.03]"
         />
       ) : (
-        <span aria-hidden className="gs-display absolute inset-0 flex items-center justify-center px-4 text-center text-[22px] font-extrabold text-ink/10">
+        <span aria-hidden className="gs-display absolute inset-0 flex items-center justify-center px-4 text-center text-[22px] font-bold text-ink/10">
           {service.title}
         </span>
       )}

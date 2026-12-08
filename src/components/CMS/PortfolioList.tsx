@@ -87,15 +87,15 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="group flex items-center gap-4 bg-white border border-ink/10 hover:border-violet-600/30 rounded-[10px] p-3 transition-colors"
+              className="group flex items-center gap-4 bg-white border border-ink/[0.07] hover:border-violet-600/30 rounded-[6px] p-3 transition-colors"
             >
               {/* Reorder Controls - Only show in a single group, when not searching */}
               {canReorder && !isSearching && (
-                <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.04] pr-3">
+                <div className="flex flex-col items-center gap-0.5 min-w-[32px] border-r border-ink/[0.03] pr-3">
                   <button
                     disabled={index === 0}
                     onClick={() => onReorder(group, index, "up")}
-                    className={`p-1.5 rounded-[10px] border transition-all ${
+                    className={`p-1.5 rounded-[6px] border transition-all ${
                       index === 0
                         ? "text-ink/10 border-transparent cursor-not-allowed"
                         : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-105 active:scale-95 cursor-pointer"
@@ -110,7 +110,7 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
                   <button
                     disabled={index === groupSize - 1}
                     onClick={() => onReorder(group, index, "down")}
-                    className={`p-1.5 rounded-[10px] border transition-all ${
+                    className={`p-1.5 rounded-[6px] border transition-all ${
                       index === groupSize - 1
                         ? "text-ink/10 border-transparent cursor-not-allowed"
                         : "text-ink/30 border-transparent hover:border-violet-600/50 hover:text-violet-600 hover:scale-110 active:scale-95 cursor-pointer"
@@ -129,7 +129,7 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
 
               {/* Thumbnail Preview */}
               <div
-                className="w-16 h-16 rounded-[10px] bg-paper border border-ink/[0.06] overflow-hidden flex-shrink-0 cursor-pointer hover:border-violet-600/50 transition-colors relative"
+                className="w-16 h-16 rounded-[6px] bg-paper border border-ink/[0.045] overflow-hidden flex-shrink-0 cursor-pointer hover:border-violet-600/50 transition-colors relative"
                 onClick={() => onEdit(item, group, index)}
               >
                 {imageUrl ? (
@@ -164,12 +164,12 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
                     {item.title || "Untitled Project"}
                   </h3>
                   {groupLabels && (
-                    <span className="gs-label text-[10px] text-muted bg-paper border border-ink/10 px-2 py-0.5 rounded-full whitespace-nowrap">
+                    <span className="gs-label text-[10px] text-muted bg-paper border border-ink/[0.07] px-2 py-0.5 rounded-[6px] whitespace-nowrap">
                       {groupLabels[group] || group}
                     </span>
                   )}
                   {item.role && (
-                    <span className="text-[10px] font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-[6px]">
                       {item.role}
                     </span>
                   )}
@@ -182,11 +182,11 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
                     {(() => {
                       const pl = pricelists.find(p => String(p.id) === String(item.pricelist_id));
                       return pl ? (
-                        <span className="text-[10px] font-semibold text-muted bg-paper border border-ink/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                        <span className="text-[10px] font-semibold text-muted bg-paper border border-ink/[0.07] px-2 py-0.5 rounded-[6px] inline-flex items-center gap-1">
                           Linked to: {pl.servicename}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                        <span className="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-[6px] inline-flex items-center gap-1">
                           Linked Pricelist Missing
                         </span>
                       );
@@ -200,7 +200,7 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
                 {(item.tags || []).slice(0, 2).map((tag, i) => (
                   <span
                     key={i}
-                    className="px-2 py-0.5 bg-paper border border-ink/10 rounded-full text-[10px] text-muted font-semibold"
+                    className="px-2 py-0.5 bg-paper border border-ink/[0.07] rounded-[6px] text-[10px] text-muted font-semibold"
                   >
                     {tag}
                   </span>
@@ -208,14 +208,14 @@ const PortfolioList: React.FC<PortfolioListProps> = ({
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.04]">
+              <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.03]">
                 {item.linkurl && (
                   <a
                     href={item.linkurl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="p-2 text-ink/45 hover:text-ink hover:bg-ink/[0.05] rounded-full transition-colors cursor-pointer"
+                    className="p-2 text-ink/45 hover:text-ink hover:bg-ink/[0.05] rounded-[8px] transition-colors cursor-pointer"
                     aria-label="Lihat Aset" title="Lihat Aset"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -262,10 +262,10 @@ export const PortfolioListSkeleton: React.FC<{ rows?: number; showReorder?: bool
     {Array.from({ length: rows }, (_, i) => (
       <div
         key={i}
-        className="flex items-center gap-4 bg-white border border-ink/10 rounded-[10px] p-3"
+        className="flex items-center gap-4 bg-white border border-ink/[0.07] rounded-[6px] p-3"
       >
         {showReorder ? (
-          <div className="flex flex-col items-center gap-2 min-w-[32px] border-r border-ink/[0.04] pr-3 py-1">
+          <div className="flex flex-col items-center gap-2 min-w-[32px] border-r border-ink/[0.03] pr-3 py-1">
             <CMSSkeleton className="w-4 h-4" />
             <CMSSkeleton className="w-4 h-2.5" />
             <CMSSkeleton className="w-4 h-4" />
@@ -273,7 +273,7 @@ export const PortfolioListSkeleton: React.FC<{ rows?: number; showReorder?: bool
         ) : (
           <CMSSkeleton className="min-w-[24px] w-6 h-2.5" />
         )}
-        <CMSSkeleton className="w-16 h-16 !rounded-[10px] flex-shrink-0" />
+        <CMSSkeleton className="w-16 h-16 !rounded-[6px] flex-shrink-0" />
         <div className="flex-1 min-w-0 space-y-2">
           <CMSSkeleton className={`h-3.5 max-w-full ${SKELETON_TITLE_WIDTHS[i % 6]}`} />
           <CMSSkeleton className={`h-2.5 ${SKELETON_DESC_WIDTHS[i % 6]}`} />
@@ -282,7 +282,7 @@ export const PortfolioListSkeleton: React.FC<{ rows?: number; showReorder?: bool
           <CMSSkeleton className="w-14 h-4" />
           <CMSSkeleton className="w-10 h-4" />
         </div>
-        <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.04]">
+        <div className="flex items-center gap-1 pl-3 border-l border-ink/[0.03]">
           <CMSSkeleton className="w-8 h-8" />
           <CMSSkeleton className="w-8 h-8" />
         </div>

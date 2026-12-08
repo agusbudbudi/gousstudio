@@ -171,7 +171,7 @@ const OrderCMS: React.FC = () => {
                 href={`${window.location.origin}/order/${selectedOrder.order_number}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1.5 text-violet-600 rounded-[10px] hover:bg-violet-50 transition-all flex items-center justify-center ms-2"
+                className="p-1.5 text-violet-600 rounded-[6px] hover:bg-violet-50 transition-all flex items-center justify-center ms-2"
                 aria-label="Buka Halaman Publik" title="Buka Halaman Publik"
               >
                 <ExternalLink size={16} />
@@ -208,7 +208,7 @@ const OrderCMS: React.FC = () => {
       ) : error ? (
         <CMSEmptyState
           icon={AlertTriangle}
-          iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+          iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
           title="Order gagal dimuat"
           description={String(error)}
           action={

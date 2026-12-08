@@ -262,7 +262,7 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({
               <label className="text-xs font-bold text-muted block ml-1">
                 Gambar Project <span className="text-rose-500">*</span>
               </label>
-              <div className="grid grid-cols-2 gap-1 p-1 bg-white border border-ink/10 rounded-full">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-white border border-ink/[0.07] rounded-[8px]">
                 {([
                   { id: "upload", label: "Upload Image", icon: Upload },
                   { id: "url", label: "Link Gallery / Drive", icon: Link2 },
@@ -272,7 +272,7 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({
                     type="button"
                     onClick={() => switchSourceMode(id)}
                     aria-pressed={sourceMode === id}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-[6px] text-xs font-semibold transition-colors duration-200 ${
                       sourceMode === id
                         ? "bg-ink text-paper"
                         : "text-muted hover:text-ink"
@@ -295,7 +295,7 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({
                 <div>
                   <div className="relative group">
                     <div
-                      className="w-full h-48 rounded-[14px] overflow-hidden border border-dashed border-ink/20 bg-paper relative cursor-pointer flex items-center justify-center"
+                      className="w-full h-48 rounded-[8px] overflow-hidden border border-dashed border-ink/[0.13] bg-paper relative cursor-pointer flex items-center justify-center"
                       onClick={() => fileInputRef.current?.click()}
                     >
                       {imagePreview ? (
@@ -326,7 +326,7 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({
                         type="button"
                         onClick={handleRemoveImage}
                         aria-label="Hapus gambar" title="Hapus gambar"
-                        className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 !text-white rounded-full flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer z-10"
+                        className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 !text-white rounded-[6px] flex items-center justify-center border-2 border-white hover:bg-rose-600 transition-colors cursor-pointer z-10"
                       >
                         <X size={9} />
                       </button>

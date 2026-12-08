@@ -365,25 +365,25 @@ const PortfolioCMS: React.FC = () => {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(cat.id)}
-              className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 transition-colors duration-200 ${
+              className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[8px] border px-4 py-2 transition-colors duration-200 ${
                 active
                   ? "border-ink text-paper"
-                  : "border-ink/10 bg-white text-muted hover:border-ink/25 hover:text-ink"
+                  : "border-ink/[0.07] bg-white text-muted hover:border-ink/25 hover:text-ink"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="portfolio-filter-pill"
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="absolute -inset-px rounded-full bg-ink"
+                  className="absolute -inset-px rounded-[8px] bg-ink"
                 />
               )}
               <span className="relative text-sm font-semibold">{cat.label}</span>
               {loading ? (
-                <CMSSkeleton className="relative h-4 w-5 !rounded-full" />
+                <CMSSkeleton className="relative h-4 w-5 !rounded-[6px]" />
               ) : (
                 <span
-                  className={`relative rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`relative rounded-[6px] px-2 py-0.5 text-[10px] font-semibold ${
                     active ? "bg-paper/15 text-paper" : "bg-ink/5 text-ink/50"
                   }`}
                 >
@@ -402,7 +402,7 @@ const PortfolioCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Portfolio gagal dimuat"
             description={error}
             action={

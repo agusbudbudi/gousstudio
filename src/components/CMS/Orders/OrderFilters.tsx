@@ -70,7 +70,7 @@ const OrderFilters: React.FC<OrderFiltersProps> = ({
       <div
         role="tablist"
         aria-label="Tampilan order"
-        className="flex h-10 shrink-0 items-center gap-1 rounded-full border border-ink/10 bg-white p-1"
+        className="flex h-10 shrink-0 items-center gap-1 rounded-[8px] border border-ink/[0.07] bg-white p-1"
       >
         {VIEW_MODES.map(({ id, label, icon: Icon }) => {
           const active = viewMode === id;
@@ -82,7 +82,7 @@ const OrderFilters: React.FC<OrderFiltersProps> = ({
               onClick={() => setViewMode(id)}
               aria-label={`${label} View`}
               title={`${label} View`}
-              className={`relative flex h-full items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-200 ${
+              className={`relative flex h-full items-center gap-2 rounded-[6px] px-3 text-sm font-semibold transition-colors duration-200 ${
                 active ? "text-paper" : "text-muted hover:text-ink"
               }`}
             >
@@ -90,7 +90,7 @@ const OrderFilters: React.FC<OrderFiltersProps> = ({
                 <motion.span
                   layoutId="order-view-pill"
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="absolute inset-0 rounded-full bg-ink"
+                  className="absolute inset-0 rounded-[6px] bg-ink"
                 />
               )}
               <Icon size={14} className="relative" />

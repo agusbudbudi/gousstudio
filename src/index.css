@@ -32,8 +32,8 @@
   --color-muted: #5b5966;
   --color-spark: #ff7739;
 
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --font-label: "Neue Machina", ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -213,7 +213,7 @@ html[data-gs-shell] body::-webkit-scrollbar-thumb:hover {
 }
 .gs-display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 96;
+  font-variation-settings: "opsz" 32;
   letter-spacing: -0.035em;
   line-height: 0.95;
 }

@@ -48,9 +48,9 @@ const CMSInput = forwardRef<
     const valueProps = "value" in props ? { value: rawValue ?? "" } : {};
 
     const inputStyles = `
-      w-full ${leftIcon ? "pl-12 pr-4" : "px-4"} ${isTextArea ? "py-3" : "h-[48px] py-0"} rounded-[14px] text-sm ${isBold ? "font-bold" : "font-medium"} 
+      w-full ${leftIcon ? "pl-12 pr-4" : "px-4"} ${isTextArea ? "py-3" : "h-[48px] py-0"} rounded-[8px] text-sm ${isBold ? "font-bold" : "font-medium"} 
       focus:outline-none transition-[border-color,box-shadow,background-color] duration-200 border
-      bg-white border-ink/15 hover:border-ink/30 text-ink placeholder:text-ink/30 focus:ring-4 focus:!border-violet-600 focus:ring-violet-600/15
+      bg-white border-ink/10 hover:border-ink/30 text-ink placeholder:text-ink/30 focus:ring-4 focus:!border-violet-600 focus:ring-violet-600/15
       ${error ? "border-rose-500 focus:!border-rose-500 focus:ring-rose-500/10" : ""}
       ${className}
     `;

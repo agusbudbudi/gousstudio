@@ -121,7 +121,7 @@ const TestimonialCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Testimonial gagal dimuat"
             description={String((error as Error).message || "Unknown error")}
             action={
@@ -150,7 +150,7 @@ const TestimonialCMS: React.FC = () => {
       />
 
       {isSaving && (
-        <div role="status" className="cms-modal-panel fixed bottom-8 right-8 z-50 flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-paper">
+        <div role="status" className="cms-modal-panel fixed bottom-8 right-8 z-50 flex items-center gap-3 rounded-[8px] bg-ink px-5 py-3 text-paper">
           <RefreshCw size={16} className="text-violet-300 motion-safe:animate-spin" />
           <span className="text-sm font-semibold">Menyimpan perubahan...</span>
         </div>

@@ -271,24 +271,24 @@ const PricelistCMS: React.FC = () => {
                 role="tab"
                 aria-selected={categoryFilter === cat}
                 onClick={() => setCategoryFilter(cat)}
-                className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 transition-colors duration-200 ${
+                className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[8px] border px-4 py-2 transition-colors duration-200 ${
                   categoryFilter === cat
                     ? "border-ink text-paper"
-                    : "border-ink/10 bg-white text-muted hover:border-ink/25 hover:text-ink"
+                    : "border-ink/[0.07] bg-white text-muted hover:border-ink/25 hover:text-ink"
                 }`}
               >
                 {categoryFilter === cat && (
                   <motion.span
                     layoutId="pricelist-filter-pill"
                     transition={{ duration: 0.35, ease: EASE }}
-                    className="absolute -inset-px rounded-full bg-ink"
+                    className="absolute -inset-px rounded-[8px] bg-ink"
                   />
                 )}
                 <span className="relative text-sm font-semibold">
                   {groupLabel(cat)}
                 </span>
                 <span
-                  className={`relative rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`relative rounded-[6px] px-2 py-0.5 text-[10px] font-semibold ${
                     categoryFilter === cat ? "bg-paper/15 text-paper" : "bg-ink/5 text-ink/50"
                   }`}
                 >
@@ -304,7 +304,7 @@ const PricelistCMS: React.FC = () => {
         ) : error ? (
           <CMSEmptyState
             icon={AlertTriangle}
-            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[20px]"
+            iconClassName="w-16 h-16 bg-rose-50 border border-rose-100 text-rose-500 rounded-[12px]"
             title="Pricelist gagal dimuat"
             description={String(error)}
             action={

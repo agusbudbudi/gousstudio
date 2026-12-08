@@ -320,13 +320,13 @@ const PaymentPage = () => {
           <Eyebrow className="text-muted">
             Pembayaran
           </Eyebrow>
-          <h1 className="gs-display mt-4 text-[clamp(2.25rem,6vw,3.5rem)] font-extrabold text-ink">Scan & bayar.</h1>
+          <h1 className="gs-display mt-4 text-[clamp(2.25rem,6vw,3.5rem)] font-bold text-ink">Scan & bayar.</h1>
         </div>
         <div className="text-right" aria-live="off">
           <p className="gs-label flex items-center justify-end gap-1.5 text-[10px] text-muted">
             <Clock size={12} aria-hidden /> Berakhir dalam
           </p>
-          <p className={`gs-display mt-1 text-[28px] font-extrabold tabular-nums ${timerTone}`}>
+          <p className={`gs-display mt-1 text-[28px] font-bold tabular-nums ${timerTone}`}>
             {formatCountdown(timeLeft)}
           </p>
         </div>
@@ -365,7 +365,7 @@ const PaymentPage = () => {
           <InfoRow label="Biaya admin QRIS">{formatIDR(qrisData!.fee)}</InfoRow>
           <div className="flex items-end justify-between gap-4 border-t border-ink/10 pt-4">
             <dt className="gs-label text-muted">Total Bayar</dt>
-            <dd className="gs-display text-[30px] font-extrabold tabular-nums text-ink">
+            <dd className="gs-display text-[30px] font-bold tabular-nums text-ink">
               {formatIDR(qrisData!.total_payment)}
             </dd>
           </div>

@@ -199,7 +199,7 @@ const OrderModal = () => {
             <div className="flex items-start justify-between gap-4 border-b border-ink/10 px-6 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))] md:px-8 md:pt-7">
               <div>
                 <p className="gs-label text-violet-600">{submittedOrder ? "Order diterima" : "Form order"}</p>
-                <h2 id="order-modal-title" className="gs-display mt-2 text-[32px] font-extrabold text-ink">
+                <h2 id="order-modal-title" className="gs-display mt-2 text-[32px] font-bold text-ink">
                   {submittedOrder ? "Terima kasih." : "Ceritakan project-mu."}
                 </h2>
               </div>

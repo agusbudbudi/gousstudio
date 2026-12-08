@@ -61,20 +61,20 @@ const VoucherList: React.FC<VoucherListProps> = ({ referrals }) => {
         <CMSTableHeaderCell>Used On</CMSTableHeaderCell>
         <CMSTableHeaderCell align="right">Date Issued</CMSTableHeaderCell>
       </CMSTableHeader>
-      <tbody className="divide-y divide-ink/[0.06]">
+      <tbody className="divide-y divide-ink/[0.045]">
         {referrals.map((item) => (
           <CMSTableRow key={item.id}>
             <CMSTableCell>
               <div className="flex items-center gap-3">
-                <span className="font-mono font-bold text-violet-700 bg-violet-50/50 px-3 py-1.5 rounded-[10px] border border-violet-100 text-sm">
+                <span className="font-mono font-bold text-violet-700 bg-violet-50/50 px-3 py-1.5 rounded-[6px] border border-violet-100 text-sm">
                   {item.code}
                 </span>
                 <button
                   onClick={() => copyToClipboard(item.code, item.id)}
-                  className={`p-1.5 rounded-[10px] border transition-all cursor-pointer ${
+                  className={`p-1.5 rounded-[6px] border transition-all cursor-pointer ${
                     copiedId === item.id
                       ? "bg-emerald-50 border-emerald-500/50 text-emerald-600"
-                      : "bg-white border-ink/10 text-ink/45 hover:text-violet-700 hover:border-violet-600/50"
+                      : "bg-white border-ink/[0.07] text-ink/45 hover:text-violet-700 hover:border-violet-600/50"
                   }`}
                   aria-label="Salin Kode" title="Salin Kode"
                 >
@@ -91,14 +91,14 @@ const VoucherList: React.FC<VoucherListProps> = ({ referrals }) => {
                   </span>
                   <a
                     href={`/cms/orders/${item.orders?.order_number}`}
-                    className="text-ink/45 hover:text-ink transition-colors p-1.5 hover:bg-ink/[0.05] rounded-full"
+                    className="text-ink/45 hover:text-ink transition-colors p-1.5 hover:bg-ink/[0.05] rounded-[8px]"
                     aria-label="Lihat Detail Order" title="Lihat Detail Order"
                   >
                     <ExternalLink size={12} />
                   </a>
                 </div>
                 <div className="flex items-center gap-1.5 text-ink/45 text-[10px] font-bold">
-                  <span className="gs-label text-[10px] bg-paper border border-ink/10 px-2 py-0.5 rounded-full">
+                  <span className="gs-label text-[10px] bg-paper border border-ink/[0.07] px-2 py-0.5 rounded-[6px]">
                     #{item.orders?.order_number || "ORDER-ERR"}
                   </span>
                 </div>
@@ -113,11 +113,11 @@ const VoucherList: React.FC<VoucherListProps> = ({ referrals }) => {
             
             <CMSTableCell>
               {item.is_used ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full gs-label text-[10px] bg-paper text-muted border border-ink/10">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] gs-label text-[10px] bg-paper text-muted border border-ink/[0.07]">
                   USED
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full gs-label text-[10px] bg-emerald-50 text-emerald-600 border border-emerald-500/30">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] gs-label text-[10px] bg-emerald-50 text-emerald-600 border border-emerald-500/30">
                   ACTIVE
                 </span>
               )}
@@ -131,7 +131,7 @@ const VoucherList: React.FC<VoucherListProps> = ({ referrals }) => {
                   </span>
                   <a
                     href={`/cms/orders/${item.used_on_order}`}
-                    className="text-ink/45 hover:text-ink transition-colors p-1.5 hover:bg-ink/[0.05] rounded-full"
+                    className="text-ink/45 hover:text-ink transition-colors p-1.5 hover:bg-ink/[0.05] rounded-[8px]"
                     aria-label="Lihat Order Pengguna" title="Lihat Order Pengguna"
                   >
                     <ExternalLink size={10} />
