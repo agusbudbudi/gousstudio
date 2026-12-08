@@ -7,5 +7,16 @@
       "source": "/((?!api/|@|src/|node_modules/|.*\\.).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/orders.js": {
+      "includeFiles": "node_modules/@vercel/blob/dist/**"
+    },
+    "api/cms/upload.js": {
+      "includeFiles": "node_modules/@vercel/blob/dist/**"
+    },
+    "api/cms/content.js": {
+      "includeFiles": "node_modules/@vercel/blob/dist/**"
+    }
+  }
 }
