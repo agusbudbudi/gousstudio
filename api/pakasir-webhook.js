@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { one, update } from "./_lib/db.js";
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -8,19 +8,7 @@ export default async function handler(req, res) {
   try {
     const { amount, order_id, project, status, payment_method, completed_at, is_sandbox } = req.body || {};
 
-    const {
-      SUPABASE_URL,
-      VITE_SUPABASE_URL,
-      SUPABASE_SERVICE_ROLE_KEY,
-      PAKASIR_API_KEY,
-      VITE_PAKASIR_SLUG
-    } = process.env;
-
-    const effectiveUrl = SUPABASE_URL || VITE_SUPABASE_URL;
-
-    if (!effectiveUrl || !SUPABASE_SERVICE_ROLE_KEY) {
-      return res.status(500).json({ message: 'Server configuration missing' });
-    }
+    const { PAKASIR_API_KEY, VITE_PAKASIR_SLUG } = process.env;
 
     const expectedSlug = VITE_PAKASIR_SLUG || "gous-studio";
     if (project !== expectedSlug) {
@@ -38,18 +26,16 @@ export default async function handler(req, res) {
       }
     }
 
-    // Wait, if it's completed, we update the status in Supabase
+    // If it's completed, update the order status
     if (status === 'completed') {
-      const supabase = createClient(effectiveUrl, SUPABASE_SERVICE_ROLE_KEY);
-      
       // Select the order first to ensure it exists
-      const { data: existingOrder, error: fetchError } = await supabase
-        .from('orders')
-        .select('id, status, price, final_price, referral_id, internal_notes, paid_at')
-        .eq('order_number', order_id)
-        .single();
-        
-      if (fetchError || !existingOrder) {
+      const existingOrder = await one(
+        'orders',
+        'SELECT id, status, price, final_price, referral_id, internal_notes, paid_at FROM orders WHERE order_number = ?',
+        [order_id],
+      );
+
+      if (!existingOrder) {
         return res.status(404).json({ message: 'Order not found' });
       }
 
@@ -74,39 +60,36 @@ export default async function handler(req, res) {
           // payment (so the client's status polling completes) and flag it for the admin
           console.warn(`Payment received for Order ${order_id} in status ${existingOrder.status}`);
           const flag = `[${new Date().toISOString().slice(0, 10)}] Pembayaran QRIS Rp${Number(amount).toLocaleString('id-ID')} diterima saat status ${existingOrder.status} — cek & proses refund bila perlu.`;
-          await supabase
-            .from('orders')
-            .update({
+          await update(
+            'orders',
+            {
               payment_method: payment_method || null,
               paid_amount: amount,
               paid_at: completed_at || new Date().toISOString(),
               is_sandbox: is_sandbox || false,
               internal_notes: existingOrder.internal_notes ? `${existingOrder.internal_notes}\n${flag}` : flag,
-            })
-            .eq('id', existingOrder.id)
-            .eq('status', existingOrder.status);
+            },
+            'id = ? AND status = ?',
+            [existingOrder.id, existingOrder.status],
+          );
         }
         return res.status(200).json({ message: 'Webhook received; order not awaiting payment', status: existingOrder.status });
       }
 
       // Update order status to IN PROGRESS immediately after payment
-      const { data: orderData, error: dbError } = await supabase
-        .from('orders')
-        .update({
+      const [updated] = await update(
+        'orders',
+        {
           status: 'IN PROGRESS',
           payment_method: payment_method || null,
           paid_amount: amount || null,
           paid_at: completed_at || new Date().toISOString(),
           is_sandbox: is_sandbox || false
-        })
-        .eq('order_number', order_id)
-        .eq('status', 'WAITING FOR PAYMENT')
-        .select('id, order_number, status')
-        .maybeSingle();
-
-      if (dbError) {
-        return res.status(500).json({ message: 'Failed to update order status', error: dbError.message });
-      }
+        },
+        "order_number = ? AND status = 'WAITING FOR PAYMENT'",
+        [order_id],
+      );
+      const orderData = updated && { id: updated.id, order_number: updated.order_number, status: updated.status };
       // Lost a race with a concurrent retry that already moved it — nothing left to do
       if (!orderData) {
         return res.status(200).json({ message: 'Webhook received; order already processed' });
@@ -114,10 +97,7 @@ export default async function handler(req, res) {
 
       // Mark voucher as used if payment is successful
       if (existingOrder.referral_id) {
-        await supabase
-          .from('referral_codes')
-          .update({ is_used: true })
-          .eq('id', existingOrder.referral_id);
+        await update('referral_codes', { is_used: true }, 'id = ?', [existingOrder.referral_id]);
       }
 
       console.log(`Order ${order_id} payment successful, status updated.`);

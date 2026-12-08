@@ -16,6 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
@@ -29,7 +30,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "@supabase/supabase-js": "^2.99.3",
+    "@libsql/client": "^0.18.0",
     "@tanstack/react-query": "^5.95.2",
     "@vercel/blob": "^2.8.0",
     "dotenv": "^17.3.1",

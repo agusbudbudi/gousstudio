@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { supabase } from "../../utils/supabase";
+import { fetchCmsContent, cmsContentSaveUrl } from "../../utils/cmsContent";
 import {
   Plus,
   Search,
@@ -61,11 +61,12 @@ const ServicesCMS: React.FC = () => {
   // until pricelists.service_id exists, so the list falls back to the deliverables count.
   const [stats, setStats] = useState<Record<string, ServiceStats> | undefined>();
   const fetchStats = async () => {
-    const [{ data: packages, error: pkgError }, { data: works }] = await Promise.all([
-      supabase.from("pricelists").select("id, service_id, finalprice, is_show_to_customer"),
-      supabase.from("portfolios").select("pricelist_id"),
-    ]);
-    if (pkgError || !packages) return; // column missing before the migration
+    let packages: any[], works: any[];
+    try {
+      [packages, works] = await Promise.all([fetchCmsContent("pricelists"), fetchCmsContent("portfolio")]);
+    } catch {
+      return;
+    }
     const next: Record<string, ServiceStats> = {};
     const serviceByPackage = new Map<number, number>();
     for (const p of packages as any[]) {
@@ -91,11 +92,7 @@ const ServicesCMS: React.FC = () => {
     try {
       if (!silent) setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from("services")
-        .select("*")
-        .order("order_index", { ascending: true });
-      if (fetchError) throw fetchError;
+      const data = await fetchCmsContent<ServiceItem>("services");
 
       // Ensure 'included' is always an array for consistency with isDirty logic
       const processedData = ((data as ServiceItem[]) || []).map((item) => ({
@@ -163,10 +160,10 @@ const ServicesCMS: React.FC = () => {
     );
   };
 
-  const persistToSupabase = async () => {
+  const persistData = async () => {
     setSaving(true);
     try {
-      const response = await fetch("/api/cms/services", {
+      const response = await fetch(cmsContentSaveUrl("services"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: items }),
@@ -208,7 +205,7 @@ const ServicesCMS: React.FC = () => {
         </CMSButton>
         <CMSButton
           variant="primary"
-          onClick={persistToSupabase}
+          onClick={persistData}
           loading={saving}
           icon={Save}
           className="shrink-0 !font-bold"
@@ -222,7 +219,7 @@ const ServicesCMS: React.FC = () => {
         <CMSAlertBanner
           isVisible={isDirty}
           isSaving={saving}
-          onSave={persistToSupabase}
+          onSave={persistData}
         />
       </div>
 

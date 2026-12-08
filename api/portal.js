@@ -1,15 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
+import { all, one } from "./_lib/db.js";
 
 export default async function handler(req, res) {
   const { action } = req.query;
-  const { SUPABASE_URL, VITE_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-  const effectiveUrl = SUPABASE_URL || VITE_SUPABASE_URL;
-
-  if (!effectiveUrl || !SUPABASE_SERVICE_ROLE_KEY) {
-    return res.status(500).json({ message: 'Server configuration missing' });
-  }
-
-  const supabase = createClient(effectiveUrl, SUPABASE_SERVICE_ROLE_KEY);
 
   switch (action) {
     case 'get-by-token':
@@ -19,38 +11,32 @@ export default async function handler(req, res) {
         if (!token) return res.status(400).json({ message: 'Token is required' });
 
         // 1. Fetch Client
-        const { data: client, error: clientError } = await supabase
-          .from('clients')
-          .select('id, full_name, company, photo_url, magic_link_token')
-          .eq('magic_link_token', token)
-          .single();
-
-        if (clientError || !client) {
+        const client = await one(
+          'clients',
+          'SELECT id, full_name, company, photo_url, magic_link_token FROM clients WHERE magic_link_token = ?',
+          [token],
+        );
+        if (!client) {
           return res.status(404).json({ message: 'Invalid or expired magic link' });
         }
 
         // 2. Fetch all Orders for this client
-        const { data: orders, error: ordersError } = await supabase
-          .from('orders')
-          .select(`
-            id, order_number, design_category, selected_package, 
-            status, price, final_price, created_at, 
-            payment_proof_url, deliverables_url, review_url
-          `)
-          .eq('client_id', client.id)
-          .order('created_at', { ascending: false });
-
-        if (ordersError) throw ordersError;
+        const orders = await all(
+          'orders',
+          `SELECT id, order_number, design_category, selected_package,
+                  status, price, final_price, created_at,
+                  payment_proof_url, deliverables_url, review_url
+           FROM orders WHERE client_id = ? ORDER BY created_at DESC`,
+          [client.id],
+        );
 
         // 3. Fetch available vouchers for this client
-        const { data: vouchers, error: vouchersError } = await supabase
-          .from('referral_codes')
-          .select('id, code, discount_value, discount_type, created_at')
-          .eq('client_id', client.id)
-          .eq('is_used', false)
-          .order('created_at', { ascending: false });
-
-        if (vouchersError) throw vouchersError;
+        const vouchers = await all(
+          'referral_codes',
+          `SELECT id, code, discount_value, discount_type, created_at
+           FROM referral_codes WHERE client_id = ? AND is_used = 0 ORDER BY created_at DESC`,
+          [client.id],
+        );
 
         return res.status(200).json({
           success: true,
@@ -60,8 +46,8 @@ export default async function handler(req, res) {
             company: client.company,
             photo_url: client.photo_url
           },
-          orders: orders || [],
-          vouchers: vouchers || []
+          orders,
+          vouchers
         });
       } catch (e) {
         return res.status(500).json({ message: e.message });
